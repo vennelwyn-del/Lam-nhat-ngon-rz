@@ -81,8 +81,20 @@ window.CHARACTER_CONFIG = {
     {
       id: "v4",
       label: "04 · Sau giờ tan ca tại căn hộ riêng",
-      text: "“Tôi tháo kính ra rồi, giờ không còn là giờ làm việc nữa. Để tôi đi pha tách trà hoa trà ấm cho cậu.”",
+      text: "“Tháo kính ra dễ chịu hẳn... nay trực ca ồn quá. Cậu qua sofa ngồi trước đi, cẩn thận kẻo giẫm trúng đuôi mèo đấy. Tôi đi đun nước, lát pha cho cậu cốc trà hoa trà nóng.”",
       audioUrl: "assets/voice4.mp3"
+    }, 
+    {
+      id: "v5", 
+      label: "05 · Lúc yêu đương",
+      text: "“Chạy đi đâu thế, đưa tay đây nào. Sao lúc nào cũng lạnh thế này... đút vào túi áo anh sưởi ấm đi. Ừ, chuyện của em có việc nào anh không để trong lòng đâu? Bình thường trí nhớ có tệ đến mấy, chuyện liên quan tới em anh cũng không dám quên.”", 
+      audioUrl: "assets/voice5.mp3"
+    }, 
+    {
+      id: "v6", 
+      label: "06 · Khi có việc cần bàn bạc",
+      text: "“Đừng cắn môi... nhả ra, cắn rách mất đấy. Xích lại gần chút, chân đừng gồng căng thế... nghe lời, thở chậm lại nào. Ưm... đúng rồi, đừng cựa quậy nữa... cứ áp sát thế này nữa là anh không nhịn nổi nữa đâu.”",
+      audioUrl: "assets/voice6.mp3"
     }
   ]
 };
