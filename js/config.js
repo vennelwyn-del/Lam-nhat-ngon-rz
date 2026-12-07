@@ -17,30 +17,30 @@ window.CHARACTER_CONFIG = {
 
   // Các đường dẫn liên kết ngoài
   links: {
-    mainWebsite: "https://vennelwyn-del.github.io/", // Thay bằng link Website chính của bạn
+    mainWebsite: "https://vennelwyn-del.github.io/Baoungdoinhau/", // Thay bằng link Website chính của bạn
     aiStudio: "https://aistudio.google.com/" // Thay bằng link Google AI Studio hoặc link bot của bạn
   },
 
   // Link hình ảnh (Để trống "" sẽ tự động hiển thị khung chữ Hán tối giản)
   images: {
-    gateAvatar: "",     // Ảnh đại diện tròn ở màn hình Gate Intro
-    portrait: "",       // Ảnh chân dung trong khung vòm chính
-    scene: "",          // Ảnh thu nhỏ ở trình phát nhạc & khung cảnh Thượng Hải
-    wardrobeWork: "",   // Ảnh áo blouse trắng & kính gọng mảnh
-    wardrobeCoat: "",   // Ảnh áo măng tô / sơ mi công sở
-    wardrobeHome: "",   // Ảnh áo len tại căn hộ cùng mèo trắng
-    wardrobeDetail: "", // Ảnh chi tiết khuyên tai bạc / hoa trà / chim nhỏ
-    locRoom402: "",     // Ảnh Phòng Trị liệu Tâm lý 402
-    locApartment: "",   // Ảnh căn hộ chung cư đường Thụy Kim Nhị
-    locGarden: "",      // Ảnh ghế đá sân vườn Bệnh viện Thụy Kim
-    locOrphanage: ""    // Ảnh Viện mồ côi Hướng Dương
+    gateAvatar: "assets/gateavatar.jpg",     // Ảnh đại diện tròn ở màn hình Gate Intro
+    portrait: "assets/portrait.jpg",       // Ảnh chân dung trong khung vòm chính
+    scene: "assets/scene.jpg",          // Ảnh thu nhỏ ở trình phát nhạc & khung cảnh Thượng Hải
+    wardrobeWork: "assets/wardrobework.jpg",   // Ảnh áo blouse trắng & kính gọng mảnh
+    wardrobeCoat: "assets/wardrobecoat.jpg",   // Ảnh áo măng tô / sơ mi công sở
+    wardrobeHome: "assets/wardrobehome.jpg",   // Ảnh áo len tại căn hộ cùng mèo trắng
+    wardrobeDetail: "assets/wardrobedetail.jpg", // Ảnh chi tiết khuyên tai bạc / hoa trà / chim nhỏ
+    locRoom402: "assets/locroom402.jpg",     // Ảnh Phòng Trị liệu Tâm lý 402
+    locApartment: "assets/locapartment.jpg",   // Ảnh căn hộ chung cư đường Thụy Kim Nhị
+    locGarden: "assets/locgarden.jpg",      // Ảnh ghế đá sân vườn Bệnh viện Thụy Kim
+    locOrphanage: "assets/locorphanage.jpg"    // Ảnh Viện mồ côi Hướng Dương
   },
 
   // Danh sách phát Radio Thượng Hải FM (Hỗ trợ link .mp3 trực tiếp; để trống url sẽ bật âm thanh mưa nhẹ mặc định)
   radioPlaylist: [
     {
-      title: "Thượng Hải Đêm Mưa · Ambient",
-      subtitle: "Âm thanh mưa nhẹ & chuông thủy tinh êm dịu",
+      title: "一生的爱 x 爱以为常",
+      subtitle: "Quinvy x Ray/C Remix",
       url: "",
       durationText: "∞"
     },
