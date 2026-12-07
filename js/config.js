@@ -45,16 +45,16 @@ window.CHARACTER_CONFIG = {
       durationText: "04:18"
     },
     {
-      title: "#忘了​​",
+      title: "忘了​​",
       subtitle: "周林枫​",
       url: "assets/radio2.mp3",
       durationText: "04:28"
     },
     {
-      title: "Hương Hoa Trà Trắng",
-      subtitle: "Giai điệu thư giãn buổi tối (Dán link .mp3 vào js/config.js)",
+      title: "無人之島",
+      subtitle: "任然",
       url: "assets/radio3.mp3",
-      durationText: "04:12"
+      durationText: "04:45"
     }
   ],
 
