@@ -69,7 +69,7 @@ window.CHARACTER_CONFIG = {
     {
       id: "v2",
       label: "02 · Ranh giới nguyên tắc an toàn",
-      text: "“Sự sơ suất dù nhỏ nhất cũng là đánh cược với an toàn của người khác — việc này không có ngoại lệ.”",
+      text: "“Đây không phải chuyện bất cẩn đâu. Quy trình an toàn kiểm tra thiếu một bước thôi là đang đem mạng người ra đùa rồi. Không có lần sau, việc này không thương lượng.”",
       audioUrl: "assets/voice2.mp3"
     },
     {
