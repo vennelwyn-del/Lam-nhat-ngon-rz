@@ -1,8 +1,7 @@
 /* ==========================================================================
    LÂM NHẬT NGÔN — SCRIPT TƯƠNG TÁC ĐẦY ĐỦ
-   Kết nối Video nền, Dual Radio Player, 4 Voice mẫu, Theme Light/Dark,
-   Bộ lọc giao diện và Mẫu hồ sơ User (bắt đầu từ Phần I. Thông tin định danh).
-   Tối ưu cho Android, iOS Safari, Tablet & Laptop/PC.
+   Kết nối Video nền, Dual Radio Player, 4 Voice mẫu (Audio Archive),
+   Theme Light/Dark, Bộ lọc và Mẫu hồ sơ User (từ Phần I. Thông tin định danh).
    ========================================================================== */
 
 (function () {
@@ -239,9 +238,14 @@
   let currentTrackIdx = 0;
   let isPlaying = false;
   let ambientEnabled = true;
-  let favoriteTracks = JSON.parse(localStorage.getItem("lnn_fav_tracks") || "{}");
+  let favoriteTracks = {};
+  try {
+    favoriteTracks = JSON.parse(localStorage.getItem("lnn_fav_tracks") || "{}");
+  } catch (_) {
+    favoriteTracks = {};
+  }
 
-  // Web Audio API Ambient (mưa nhẹ + chuông thủy tinh khi track chưa gắn link MP3)
+  // Web Audio API Ambient (mưa nhẹ + chuông thủy tinh khi chưa gắn link MP3)
   let audioCtx = null;
   let ambientGain = null;
   let rainSource = null;
@@ -361,7 +365,14 @@
     playlist.forEach((track, idx) => {
       const li = document.createElement("li");
       li.className = idx === currentTrackIdx ? "active" : "";
-      li.innerHTML = `<span>${idx + 1}. ${track.title}</span><span>${track.durationText || "--:--"}</span>`;
+
+      const nameSpan = document.createElement("span");
+      nameSpan.textContent = `${idx + 1}. ${track.title}`;
+      const durSpan = document.createElement("span");
+      durSpan.textContent = track.durationText || "--:--";
+
+      li.appendChild(nameSpan);
+      li.appendChild(durSpan);
       li.addEventListener("click", () => loadTrack(idx, true));
       radioPlaylistEl.appendChild(li);
     });
@@ -473,7 +484,9 @@
     heroHeartBtn.addEventListener("click", () => {
       const trackKey = playlist[currentTrackIdx] ? playlist[currentTrackIdx].title : String(currentTrackIdx);
       favoriteTracks[trackKey] = !favoriteTracks[trackKey];
-      localStorage.setItem("lnn_fav_tracks", JSON.stringify(favoriteTracks));
+      try {
+        localStorage.setItem("lnn_fav_tracks", JSON.stringify(favoriteTracks));
+      } catch (_) {}
       updateHeartUI();
       showToast(favoriteTracks[trackKey] ? "Đã thêm vào danh sách yêu thích" : "Đã bỏ yêu thích");
     });
@@ -625,7 +638,7 @@
   });
 
   // ========================================================================
-  // 9. LỆNH !tkb DEMO & 4 VOICE MẪU
+  // 9. LỆNH !tkb DEMO & 4 VOICE MẪU (EDITORIAL AUDIO ARCHIVE CARDS)
   // ========================================================================
   const btnTkbDemo = document.getElementById("btn-toggle-tkb-demo");
   const tkbDemoBox = document.getElementById("tkb-demo-box");
@@ -651,7 +664,7 @@
     voiceAudio.currentTime = 0;
     clearTimeout(voiceTimer);
     activeVoiceIdx = -1;
-    document.querySelectorAll(".voice-item").forEach((el) => {
+    document.querySelectorAll(".voice-card-item").forEach((el) => {
       el.classList.remove("active");
       const ic = el.querySelector(".voice-play-icon");
       if (ic) ic.textContent = "▶";
@@ -668,7 +681,7 @@
 
     activeVoiceIdx = idx;
     const item = voiceLines[idx];
-    const domItems = document.querySelectorAll(".voice-item");
+    const domItems = document.querySelectorAll(".voice-card-item");
     if (domItems[idx]) {
       domItems[idx].classList.add("active");
       const ic = domItems[idx].querySelector(".voice-play-icon");
@@ -702,18 +715,49 @@
     voiceLines.forEach((v, idx) => {
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "voice-item";
-      btn.innerHTML = `
-        <span class="voice-play-icon">▶</span>
-        <div class="voice-meta">
-          <strong>${v.label}</strong>
-          <span>${v.text}</span>
-        </div>
-      `;
+      btn.className = "voice-card-item";
+
+      const top = document.createElement("div");
+      top.className = "voice-item-top";
+
+      const badge = document.createElement("span");
+      badge.className = "voice-badge";
+      badge.textContent = v.label;
+
+      const ctrl = document.createElement("div");
+      ctrl.className = "voice-item-ctrl";
+
+      const wave = document.createElement("span");
+      wave.className = "voice-wave";
+      wave.setAttribute("aria-hidden", "true");
+      wave.innerHTML = "<i></i><i></i><i></i><i></i>";
+
+      const playIc = document.createElement("span");
+      playIc.className = "voice-play-icon";
+      playIc.textContent = "▶";
+
+      ctrl.appendChild(wave);
+      ctrl.appendChild(playIc);
+      top.appendChild(badge);
+      top.appendChild(ctrl);
+
+      const quote = document.createElement("p");
+      quote.className = "voice-quote";
+      quote.textContent = v.text;
+
+      const prog = document.createElement("span");
+      prog.className = "voice-progress-bar";
+      prog.setAttribute("aria-hidden", "true");
+
+      btn.appendChild(top);
+      btn.appendChild(quote);
+      btn.appendChild(prog);
+
       btn.addEventListener("click", () => {
         if (activeVoiceIdx === idx) clearVoicePlayback();
         else playVoiceAt(idx, false);
       });
+
       voiceListEl.appendChild(btn);
     });
   }
