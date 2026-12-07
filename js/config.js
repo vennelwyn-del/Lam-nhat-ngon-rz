@@ -23,7 +23,7 @@ window.CHARACTER_CONFIG = {
 
   // Link hình ảnh (Để trống "" sẽ tự động hiển thị khung chữ Hán tối giản)
   images: {
-    gateAvatar: "assets/gateavatar.jpg",     // Ảnh đại diện tròn ở màn hình Gate Intro
+    gateAvatar: "assets/gateavatar.png",     // Ảnh đại diện tròn ở màn hình Gate Intro
     portrait: "assets/portrait.jpg",       // Ảnh chân dung trong khung vòm chính
     scene: "assets/scene.jpg",          // Ảnh thu nhỏ ở trình phát nhạc & khung cảnh Thượng Hải
     wardrobeWork: "assets/wardrobework.jpg",   // Ảnh áo blouse trắng & kính gọng mảnh
