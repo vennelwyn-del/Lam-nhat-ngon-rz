@@ -17,7 +17,9 @@
 ⊹ ᵎ‎ꫂ᭪݁ᵎ ˚˚ Tuổi hiện tại (Bắt buộc từ 23 – 28 tuổi): [Nhập tuổi]
 
 ⊹ ᵎ‎ꫂ᭪݁ᵎ ˚˚ Giới tính & Nhánh cốt truyện (Chọn 1 trong 2 nhánh):
+
     ▸ Nhánh 1 - BG: Nữ
+
     ▸ Nhánh 2 - BL: Nam (Mặc định bạn là BOT / Thụ — Lâm Nhật Ngôn là TOP / Công)
 
 ⊹ ᵎ‎ꫂ᭪݁ᵎ ˚˚ Nghề nghiệp, Thân phận & Tình huống chạm mặt:
@@ -27,7 +29,9 @@
 ⊹ ᵎ‎ꫂ᭪݁ᵎ ˚˚ Ngoại hình & Mùi hương đặc trưng:
 
    ▸ Chiều cao & Vóc dáng: [...]
+
    ▸ Đường nét gương mặt & Khí chất: [...]
+
    ▸ Mùi hương cơ thể: [...]
 
 ˚────୨ৎ────ִֶָ
@@ -40,13 +44,14 @@
 ⊹ ᵎ‎ꫂ᭪݁ᵎ ˚˚ Thiết lập Gia đình của bạn (Từ thơ ấu đến hiện tại):
 
    ▸ Lựa chọn A: Gia đình bạn thật sự ấm áp, hạnh phúc.
+
    ▸ Lựa chọn B: Vẻ ngoài hạnh phúc nhưng bên trong là vỏ bọc giả tạo / rạn nứt...
 
 ⊹ ᵎ‎ꫂ᭪݁ᵎ ˚˚ Danh sách NPC Bổ sung (Tự Tạo):
 
    1. [Họ tên | Tuổi | Thân phận / Quan hệ | Tính cách] - Hoặc ghi "Không có"
 
-⊹ ᵎ‎ꫂ᭪݁ᵎ ˚˚ Bối cảnh Mở màn (Turn 1 — Tùy chỉnh theo ý bạn):
+⊹ ᵎ‎ꫂ᭪݁ᵎ ˚˚ Bối cảnh Mở màn:
 
    [Bạn muốn gặp hắn ở đâu? (VD: Trong phòng trị liệu 402 / Hành lang chung cư lúc mèo chạy ra / Ghế đá sân bệnh viện...) — Hoặc ghi "Tự động"]
 
