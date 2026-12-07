@@ -26,14 +26,14 @@ window.CHARACTER_CONFIG = {
     gateAvatar: "assets/gateavatar.png",     // Ảnh đại diện tròn ở màn hình Gate Intro
     portrait: "assets/portrait.png",       // Ảnh chân dung trong khung vòm chính
     scene: "assets/scene.jpg",          // Ảnh thu nhỏ ở trình phát nhạc & khung cảnh Thượng Hải
-    wardrobeWork: "assets/wardrobework.jpg",   // Ảnh áo blouse trắng & kính gọng mảnh
-    wardrobeCoat: "assets/wardrobecoat.jpg",   // Ảnh áo măng tô / sơ mi công sở
-    wardrobeHome: "assets/wardrobehome.jpg",   // Ảnh áo len tại căn hộ cùng mèo trắng
-    wardrobeDetail: "assets/wardrobedetail.jpg", // Ảnh chi tiết khuyên tai bạc / hoa trà / chim nhỏ
-    locRoom402: "assets/locroom402.jpg",     // Ảnh Phòng Trị liệu Tâm lý 402
-    locApartment: "assets/locapartment.jpg",   // Ảnh căn hộ chung cư đường Thụy Kim Nhị
-    locGarden: "assets/locgarden.jpg",      // Ảnh ghế đá sân vườn Bệnh viện Thụy Kim
-    locOrphanage: "assets/locorphanage.jpg"    // Ảnh Viện mồ côi Hướng Dương
+    wardrobeWork: "assets/wardrobework.png",   // Ảnh áo blouse trắng & kính gọng mảnh
+    wardrobeCoat: "assets/wardrobecoat.png",   // Ảnh áo măng tô / sơ mi công sở
+    wardrobeHome: "assets/wardrobehome.png",   // Ảnh áo len tại căn hộ cùng mèo trắng
+    wardrobeDetail: "assets/wardrobedetail.png", // Ảnh chi tiết khuyên tai bạc / hoa trà / chim nhỏ
+    locRoom402: "assets/locroom402.png",     // Ảnh Phòng Trị liệu Tâm lý 402
+    locApartment: "assets/locapartment.png",   // Ảnh căn hộ chung cư đường Thụy Kim Nhị
+    locGarden: "assets/locgarden.png",      // Ảnh ghế đá sân vườn Bệnh viện Thụy Kim
+    locOrphanage: "assets/locorphanage.png"    // Ảnh Viện mồ côi Hướng Dương
   },
 
   // Danh sách phát Radio Thượng Hải FM (Hỗ trợ link .mp3 trực tiếp; để trống url sẽ bật âm thanh mưa nhẹ mặc định)
