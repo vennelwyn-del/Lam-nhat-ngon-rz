@@ -11,29 +11,29 @@ window.CHARACTER_CONFIG = {
   // Để trống "" nếu bạn muốn dùng nền gradient 5 sắc màu mặc định
   backgroundVideo: {
     url: "",
-    poster: "",      // Link ảnh tĩnh hiển thị trong lúc chờ video tải (tùy chọn)
+    poster: "", // Link ảnh tĩnh hiển thị trong lúc chờ video tải (tùy chọn)
     defaultMuted: true
   },
 
   // Các đường dẫn liên kết ngoài
   links: {
     mainWebsite: "https://vennelwyn-del.github.io/", // Thay bằng link Website chính của bạn
-    aiStudio: "https://aistudio.google.com/"        // Thay bằng link Google AI Studio hoặc link bot của bạn
+    aiStudio: "https://aistudio.google.com/" // Thay bằng link Google AI Studio hoặc link bot của bạn
   },
 
   // Link hình ảnh (Để trống "" sẽ tự động hiển thị khung chữ Hán tối giản)
   images: {
-    gateAvatar: "",      // Ảnh đại diện tròn ở màn hình Gate Intro
-    portrait: "",        // Ảnh chân dung trong khung vòm chính
-    scene: "",           // Ảnh thu nhỏ ở trình phát nhạc & khung cảnh Thượng Hải
-    wardrobeWork: "",    // Ảnh áo blouse trắng & kính gọng mảnh
-    wardrobeCoat: "",    // Ảnh áo măng tô / sơ mi công sở
-    wardrobeHome: "",    // Ảnh áo len tại căn hộ cùng mèo trắng
-    wardrobeDetail: "",  // Ảnh chi tiết khuyên tai bạc / hoa trà / chim nhỏ
-    locRoom402: "",      // Ảnh Phòng Trị liệu Tâm lý 402
-    locApartment: "",    // Ảnh căn hộ chung cư đường Thụy Kim Nhị
-    locGarden: "",       // Ảnh ghế đá sân vườn Bệnh viện Thụy Kim
-    locOrphanage: ""     // Ảnh Viện mồ côi Hướng Dương
+    gateAvatar: "",     // Ảnh đại diện tròn ở màn hình Gate Intro
+    portrait: "",       // Ảnh chân dung trong khung vòm chính
+    scene: "",          // Ảnh thu nhỏ ở trình phát nhạc & khung cảnh Thượng Hải
+    wardrobeWork: "",   // Ảnh áo blouse trắng & kính gọng mảnh
+    wardrobeCoat: "",   // Ảnh áo măng tô / sơ mi công sở
+    wardrobeHome: "",   // Ảnh áo len tại căn hộ cùng mèo trắng
+    wardrobeDetail: "", // Ảnh chi tiết khuyên tai bạc / hoa trà / chim nhỏ
+    locRoom402: "",     // Ảnh Phòng Trị liệu Tâm lý 402
+    locApartment: "",   // Ảnh căn hộ chung cư đường Thụy Kim Nhị
+    locGarden: "",      // Ảnh ghế đá sân vườn Bệnh viện Thụy Kim
+    locOrphanage: ""    // Ảnh Viện mồ côi Hướng Dương
   },
 
   // Danh sách phát Radio Thượng Hải FM (Hỗ trợ link .mp3 trực tiếp; để trống url sẽ bật âm thanh mưa nhẹ mặc định)
@@ -62,25 +62,25 @@ window.CHARACTER_CONFIG = {
   voiceLines: [
     {
       id: "v1",
-      label: "Voice 01 · Phiên tham vấn tại Phòng 402",
+      label: "01 · Phiên tham vấn tại Phòng 402",
       text: "“Cậu chỉ cần thả lỏng hai bả vai xuống khỏi thành ghế và hít thở chậm lại cùng tôi một lát thôi.”",
       audioUrl: ""
     },
     {
       id: "v2",
-      label: "Voice 02 · Ranh giới nguyên tắc an toàn",
+      label: "02 · Ranh giới nguyên tắc an toàn",
       text: "“Sự sơ suất dù nhỏ nhất cũng là đánh cược với an toàn của người khác — việc này không có ngoại lệ.”",
       audioUrl: ""
     },
     {
       id: "v3",
-      label: "Voice 03 · Khi vô tình chột dạ vì quên lời hứa",
+      label: "03 · Khi vô tình chột dạ vì quên lời hứa",
       text: "“Xin lỗi cậu, lúc nãy hồ sơ đè khuất mẩu giấy ghi chú trên bàn... Tôi đi xử lý ngay cho cậu đây.”",
       audioUrl: ""
     },
     {
       id: "v4",
-      label: "Voice 04 · Sau giờ tan ca tại căn hộ riêng",
+      label: "04 · Sau giờ tan ca tại căn hộ riêng",
       text: "“Tôi tháo kính ra rồi, giờ không còn là giờ làm việc nữa. Để tôi đi pha tách trà hoa trà ấm cho cậu.”",
       audioUrl: ""
     }
