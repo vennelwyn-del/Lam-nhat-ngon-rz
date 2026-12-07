@@ -17,9 +17,6 @@
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <!-- =========================================================
-       VIDEO NỀN TOÀN TRANG + NỀN MÀU DỰ PHÒNG (5 SẮC MÀU PALETTE)
-       ========================================================= -->
   <div id="bg-video-wrap" class="bg-media-layer" aria-hidden="true">
     <div class="ambient-orbs">
       <span class="orb orb-1"></span>
@@ -30,9 +27,6 @@
     <div class="bg-scrim"></div>
   </div>
 
-  <!-- =========================================================
-       GATE INTRO OVERLAY (MÀN HÌNH CHÀO BAN ĐẦU)
-       ========================================================= -->
   <section id="gate-intro" class="gate-intro" aria-label="Màn hình mở đầu">
     <div class="gate-topbar">
       <a id="link-main-gate" href="#" class="util-pill" target="_blank" rel="noopener noreferrer">
@@ -52,12 +46,7 @@
       </div>
     </div>
 
-    <div class="gate-center glass-card frosted-panel">
-      <span class="corner-dot tl" aria-hidden="true"></span>
-      <span class="corner-dot tr" aria-hidden="true"></span>
-      <span class="corner-dot bl" aria-hidden="true"></span>
-      <span class="corner-dot br" aria-hidden="true"></span>
-
+    <div class="gate-center glass-card">
       <div class="gate-vertical-seal" aria-hidden="true">
         <span>林日言</span>
         <span>·</span>
@@ -77,7 +66,7 @@
 
       <p class="gate-meta">♱ Thượng Hải · Bệnh Viện Thụy Kim · Lâm Lão Sư ♱</p>
       <h1 class="gate-title">Lâm Nhật Ngôn</h1>
-      <p class="gate-subtitle">༺ Lín Rìyán · Hồ sơ nhân vật ༻</p>
+      <p class="gate-subtitle">✦ Lín Rìyán · Hồ sơ nhân vật ✦</p>
 
       <p class="gate-quote">
         “Trí nhớ hắn rất kém, hắn không thể nhớ thứ ánh sáng đầu tiên xuất hiện trước mắt.
@@ -86,7 +75,7 @@
 
       <div class="gate-actions">
         <button id="btn-enter-music" type="button" class="btn-primary">
-          ༺✦ Mở hồ sơ &amp; Phát nhạc ✦༻
+          ✦ Mở hồ sơ &amp; Phát nhạc ✦
         </button>
         <button id="btn-enter-silent" type="button" class="btn-secondary">
           ✧ Vào trang không bật nhạc
@@ -95,9 +84,6 @@
     </div>
   </section>
 
-  <!-- =========================================================
-       STICKY NAVIGATION BAR
-       ========================================================= -->
   <header id="navbar" class="navbar">
     <div class="nav-inner">
       <div class="nav-left">
@@ -117,7 +103,7 @@
         <a href="#chronicle">Thói quen</a>
         <a href="#npcs">Nhân vật</a>
         <a href="#quotes">Lời thoại</a>
-        <a href="#voice">Lệnh &amp; Voice</a>
+        <a href="#voice">Voice</a>
         <a href="#guide">Khởi tạo</a>
       </nav>
 
@@ -173,23 +159,23 @@
     </div>
   </header>
 
-  <!-- Mobile Navigation Drawer (Android / iOS) -->
   <div id="drawer-backdrop" class="drawer-backdrop hidden"></div>
   <aside id="mobile-drawer" class="mobile-drawer glass-card" aria-label="Menu di động">
     <div class="drawer-head">
-      <span class="drawer-brand">༺ 林日言 · Thượng Hải ༻</span>
+      <span class="drawer-brand">✦ 林日言 · Thượng Hải ✦</span>
       <button id="drawer-close-btn" type="button" class="icon-btn" aria-label="Đóng menu">×</button>
     </div>
     <div class="drawer-links">
       <a href="#profile" class="drawer-link">✦ Tổng quan nhân vật</a>
       <a href="#backstory" class="drawer-link">✧ Backstory &amp; Hồ sơ</a>
-      <a href="#wardrobe" class="drawer-link">⌖ Phong cách &amp; Diện mạo</a>
-      <a href="#locations" class="drawer-link">♱ Không gian Thượng Hải</a>
-      <a href="#chronicle" class="drawer-link">❖ Thói quen &amp; Ghi chép</a>
-      <a href="#npcs" class="drawer-link">✦ Nhân vật xung quanh</a>
+      <a href="#wardrobe" class="drawer-link">◈ Phong cách &amp; Diện mạo</a>
+      <a href="#locations" class="drawer-link">⌖ Không gian Thượng Hải</a>
+      <a href="#chronicle" class="drawer-link">♱ Thói quen &amp; Ghi chép</a>
+      <a href="#npcs" class="drawer-link">❖ Nhân vật xung quanh</a>
       <a href="#quotes" class="drawer-link">❝ Giọng điệu đời thường</a>
-      <a href="#voice" class="drawer-link">♪ Lệnh !tkb &amp; 4 Voice mẫu</a>
-      <a href="#guide" class="drawer-link">✎ Thiết lập &amp; Mẫu copy User</a>
+      <a href="#voice" class="drawer-link">♪ Giọng nói Lâm Nhật Ngôn</a>
+      <a href="#command" class="drawer-link">⌘ Lệnh tương tác !tkb</a>
+      <a href="#guide" class="drawer-link">✎ Thiết lập &amp; Mẫu User</a>
     </div>
     <div class="drawer-footer">
       <a id="link-main-drawer" href="#" class="btn-secondary full" target="_blank" rel="noopener noreferrer">
@@ -198,171 +184,124 @@
     </div>
   </aside>
 
-  <!-- =========================================================
-       MAIN CONTENT
-       ========================================================= -->
   <main class="container">
-    <!-- =======================================================
-         HERO BENTO-ARCH GLASS SHOWCASE (KẾT HỢP 2 DESIGN MẪU)
-         ======================================================= -->
     <section id="profile" class="section hero-section">
       <div class="hero-editorial-grid">
-        <!-- CỘT TRÁI: KHUNG KÍNH MỜ CỔNG VÒM + THẺ NHỘNG ĐÈ VIỀN (INSPIRATION 1) -->
-        <article class="glass-card hero-arch-panel">
-          <span class="corner-dot tl" aria-hidden="true"></span>
-          <span class="corner-dot tr" aria-hidden="true"></span>
-
-          <div class="arch-top-meta">
-            <span class="mono-tag">04 / 402 · SHANGHAI</span>
-            <span class="mono-tag">29 YRS · TOP</span>
-          </div>
-
-          <!-- Hai nút tròn nối bằng đường mảnh -->
-          <div class="node-bridge" aria-hidden="true">
-            <span class="circle-node">1m87</span>
-            <svg class="curve-line" viewBox="0 0 180 44" fill="none">
-              <path d="M8 34 C 54 6, 126 6, 172 24" stroke="currentColor" stroke-width="1.2" />
-              <circle cx="8" cy="34" r="3" fill="currentColor" />
-              <circle cx="172" cy="24" r="3" fill="currentColor" />
-            </svg>
-            <span class="circle-node">Hoa trà</span>
-          </div>
-
-          <!-- Thanh nhộng kính mờ xếp dọc chồng lên vòm ảnh -->
-          <div class="floating-capsule" aria-hidden="true">
-            <span class="cap-badge">402</span>
-            <span class="cap-text">LÂM NHẬT NGÔN</span>
-          </div>
-
-          <!-- Khung vòm ảnh nhân vật chính -->
-          <div class="arch-photo-frame zoomable" data-img-key="portrait" data-caption="Lâm Nhật Ngôn — Khoa Tâm lý Lâm sàng, Bệnh viện Thụy Kim Thượng Hải">
-            <img id="img-hero-portrait" src="" alt="Chân dung Lâm Nhật Ngôn" class="hidden" />
-            <div class="img-fallback tall">
-              <span class="hanzi">林日言</span>
-              <p>Chèn ảnh chân dung trong <code>js/config.js</code></p>
+        <article class="glass-card hero-info-panel">
+          <div class="panel-header-bar">
+            <span class="tag-pill">林日言 · RUIJIN 402</span>
+            <div class="date-mark">
+              <strong>29</strong>
+              <span>TUỔI · TOP</span>
             </div>
-            <span class="arch-caption">Ruijin Hospital · Room 402</span>
-            <span class="zoom-badge">⤢</span>
+          </div>
+
+          <h2 class="hero-name">Lâm Nhật Ngôn</h2>
+          <p class="hero-meta">✦ Lín Rìyán · Nhà Trị liệu Tâm lý Lâm sàng ✦</p>
+
+          <p class="hero-lead">
+            Phụ trách các phiên tham vấn 50 phút tại Phòng 402, Khoa Tâm lý Lâm sàng — Bệnh viện Thụy Kim Thượng Hải
+            (<em>Không phải Bác sĩ Y khoa, không kê đơn thuốc</em>). Dù ở nhánh <strong>BG (Nữ)</strong> hay <strong>BL (Nam)</strong>,
+            hắn luôn giữ vị thế <strong>TOP</strong>: điềm tĩnh, bao bọc nhưng cực kỳ nghiêm khắc khi chạm tới ranh giới an toàn.
+          </p>
+
+          <div class="ornament-divider" aria-hidden="true">─── ⋆⋅♱⋅⋆ ───</div>
+
+          <div class="stat-grid">
+            <div class="stat-item">
+              <span class="stat-label">✦ Chiều cao</span>
+              <strong class="stat-value">1m87</strong>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">✧ Mùi hương</span>
+              <strong class="stat-value">Hoa trà</strong>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">⌖ Xưng hô</span>
+              <strong class="stat-value">Lâm lão sư</strong>
+            </div>
+          </div>
+
+          <div class="palette-row">
+            <span class="palette-label">Sắc độ:</span>
+            <div class="palette-strip">
+              <span class="swatch" style="--sw:#6BB5A6" title="#6BB5A6"></span>
+              <span class="swatch" style="--sw:#9BC870" title="#9BC870"></span>
+              <span class="swatch" style="--sw:#CAD7A5" title="#CAD7A5"></span>
+              <span class="swatch" style="--sw:#C8E4D6" title="#C8E4D6"></span>
+              <span class="swatch" style="--sw:#94CDD8" title="#94CDD8"></span>
+            </div>
+            <span class="seal-inline">上海 · 白茶</span>
+          </div>
+
+          <div class="hero-cta-row">
+            <a id="link-ai-hero" href="#" class="btn-primary full" target="_blank" rel="noopener noreferrer">
+              ✦ Google AI Studio ↗
+            </a>
+            <a href="#guide" class="btn-secondary full">
+              ✎ Mẫu Hồ Sơ User
+            </a>
           </div>
         </article>
 
-        <!-- CỘT PHẢI: HAI KHỐI KÍNH MỜ XẾP CHỒNG + THANH NHỘNG NỐI (INSPIRATION 1 & 2) -->
         <div class="hero-right-stack">
-          <!-- Khối trên: Thông tin tóm tắt & Liên kết -->
-          <article class="glass-card hero-info-panel">
-            <div class="panel-header-bar">
-              <span class="infinity-mark">∞ · 林日言</span>
-              <div class="date-mark">
-                <strong>29</strong>
-                <span>TUỔI</span>
+          <article class="glass-card hero-arch-panel">
+            <div class="arch-photo-frame zoomable" data-img-key="portrait" data-caption="Lâm Nhật Ngôn — Khoa Tâm lý Lâm sàng, Bệnh viện Thụy Kim Thượng Hải">
+              <img id="img-hero-portrait" src="" alt="Chân dung Lâm Nhật Ngôn" class="hidden" />
+              <div class="img-fallback tall">
+                <span class="hanzi">林日言</span>
+                <small>Thêm ảnh chân dung tại <code>js/config.js</code></small>
               </div>
-            </div>
-
-            <h2 class="hero-name">Lâm Nhật Ngôn</h2>
-            <p class="hero-meta">✦ Lín Rìyán · Nhà Trị liệu Tâm lý Lâm sàng · Mặc định TOP ✦</p>
-
-            <p class="hero-lead">
-              Công tác tại Khoa Tâm lý Lâm sàng, Bệnh viện Thụy Kim Thượng Hải (<em>Không phải Bác sĩ Y khoa, không kê đơn thuốc</em>).
-              Phụ trách các phiên tham vấn 50 phút. Dù bạn chọn nhánh <strong>BG (Nữ)</strong> hay <strong>BL (Nam)</strong>,
-              hắn luôn giữ vị thế <strong>TOP</strong> — điềm tĩnh, bao bọc, nhưng nghiêm khắc tuyệt đối khi chạm tới ranh giới an toàn.
-            </p>
-
-            <div class="stat-grid compact">
-              <div class="stat-item">
-                <span class="stat-label">✦ Chiều cao</span>
-                <strong class="stat-value">1m87</strong>
-              </div>
-              <div class="stat-item">
-                <span class="stat-label">✧ Mùi hương</span>
-                <strong class="stat-value">Hoa trà nhẹ</strong>
-              </div>
-              <div class="stat-item">
-                <span class="stat-label">⌖ Xưng hô</span>
-                <strong class="stat-value">Lâm lão sư</strong>
-              </div>
-            </div>
-
-            <div class="hero-cta-row">
-              <a id="link-ai-hero" href="#" class="btn-primary full" target="_blank" rel="noopener noreferrer">
-                ༺✦ Google AI Studio ↗
-              </a>
-              <a href="#guide" class="btn-secondary full">
-                ✎ Đi tới Mẫu Hồ Sơ
-              </a>
+              <span class="arch-badge-top">402 · SHANGHAI</span>
+              <span class="arch-caption">Ruijin Hospital · Room 402</span>
+              <span class="zoom-badge" aria-hidden="true">⤢</span>
             </div>
           </article>
 
-          <!-- Thanh nhộng kính mờ nối hai khối (Glass Bridge Capsule) -->
-          <div class="bridge-capsule" aria-hidden="true">
-            <span class="bridge-ring">✦ LÍN RÌYÁN · SHANGHAI ✦</span>
-            <span class="bridge-star">✶</span>
-          </div>
-
-          <!-- Khối dưới: Trình phát nhạc kính mờ gọn (Lấy cảm hứng từ mẫu 2) -->
           <article class="glass-card hero-player-panel">
-            <div class="player-top-strip">
-              <span>≡ Thượng Hải FM</span>
-              <div class="palette-strip">
-                <span class="swatch" style="--sw:#6BB5A6" title="#6BB5A6"></span>
-                <span class="swatch" style="--sw:#9BC870" title="#9BC870"></span>
-                <span class="swatch" style="--sw:#CAD7A5" title="#CAD7A5"></span>
-                <span class="swatch" style="--sw:#C8E4D6" title="#C8E4D6"></span>
-                <span class="swatch" style="--sw:#94CDD8" title="#94CDD8"></span>
-              </div>
-            </div>
-
             <div class="player-content-row">
               <div class="player-thumb zoomable" data-img-key="scene" data-caption="Khung cảnh Thượng Hải — Bệnh viện Thụy Kim">
                 <img id="img-hero-scene" src="" alt="Khung cảnh Thượng Hải" class="hidden" />
                 <div class="img-fallback">
                   <span class="hanzi-sm">瑞金</span>
                 </div>
-                <button id="hero-player-play" type="button" class="thumb-play-btn" aria-label="Phát / Tạm dừng nhạc">▶</button>
               </div>
 
               <div class="player-controls-area">
-                <strong id="hero-player-title" class="p-title">Thượng Hải Đêm Mưa</strong>
-                <span id="hero-player-sub" class="p-sub">Radio nền · Chỉnh nhạc trong js/config.js</span>
+                <div class="player-meta-head">
+                  <strong id="hero-player-title" class="p-title">Thượng Hải Đêm Mưa</strong>
+                  <button id="hero-player-heart" type="button" class="p-icon-btn" aria-label="Yêu thích">♡</button>
+                </div>
+                <span id="hero-player-sub" class="p-sub">Thượng Hải FM · Radio nền</span>
 
                 <input id="hero-player-progress" class="p-slider" type="range" min="0" max="100" value="0" aria-label="Tiến độ nhạc" />
-                <div class="p-time-row">
-                  <span id="hero-player-cur">0:00</span>
-                  <span id="hero-player-dur">∞</span>
-                </div>
 
-                <div class="p-btn-row">
-                  <button id="hero-player-prev" type="button" class="p-icon-btn" aria-label="Bài trước">◁</button>
-                  <button id="hero-player-play-2" type="button" class="p-main-btn" aria-label="Phát hoặc Tạm dừng">▶</button>
-                  <button id="hero-player-next" type="button" class="p-icon-btn" aria-label="Bài kế">▷</button>
-                  <button id="hero-player-heart" type="button" class="p-icon-btn" aria-label="Yêu thích">♡</button>
+                <div class="p-bottom-row">
+                  <span id="hero-player-cur" class="p-time">0:00</span>
+                  <div class="p-btn-group">
+                    <button id="hero-player-prev" type="button" class="p-icon-btn" aria-label="Bài trước">◁</button>
+                    <button id="hero-player-play" type="button" class="p-main-btn" aria-label="Phát hoặc Tạm dừng">▶</button>
+                    <button id="hero-player-next" type="button" class="p-icon-btn" aria-label="Bài kế">▷</button>
+                  </div>
+                  <span id="hero-player-dur" class="p-time">∞</span>
                 </div>
               </div>
             </div>
           </article>
-
-          <!-- Dải nhộng chân khối (lấy cảm hứng từ thanh ngang kính mờ dưới cùng của mẫu 2) -->
-          <div class="glass-card hero-ribbon-strip">
-            <span>#LâmNhậtNgôn</span>
-            <span>@BệnhViệnThụyKim</span>
-            <span class="ribbon-pill">KHOA TÂM LÝ 402</span>
-          </div>
         </div>
       </div>
     </section>
 
-    <!-- =======================================================
-         SECTION 1: BACKSTORY & GIỚI THIỆU CHI TIẾT
-         ======================================================= -->
     <section id="backstory" class="section">
       <div class="section-head">
         <span class="sec-num">壹 · 档案</span>
-        <span class="sec-sub">༺ Backstory &amp; Hồ sơ ༻</span>
+        <span class="sec-sub">— Backstory &amp; Hồ sơ —</span>
         <h3 class="sec-title">Câu chuyện nền &amp; Nhân vật</h3>
       </div>
 
       <div class="two-col-grid">
         <article class="glass-card prose-card">
-          <h4 class="card-title centered">‿̩͙⊱༒︎༻ 𐙚 BACKSTORY 𐙚 ༺༒︎⊰‿̩͙</h4>
+          <h4 class="card-title centered">✦ BACKSTORY ✦</h4>
           <div class="prose-body">
             <p>
               Một kẻ không có quá khứ, lại càng không dám mơ tưởng đến tương lai. Viện mồ côi này là cái mầm nhỏ nhoi mà hắn nuôi dưỡng. Cho dù trong tuyệt vọng, hắn vẫn cố gắng tìm kiếm thứ ký ức mơ hồ. Giống như hạt bụi, đã lặng lẽ bị gió mang đi. Cuộc đời hắn nào có ánh sáng, ngay cả cái cây được hắn chăm đã lớn đến không thể nhận ra, cũng không thể che chắn cho hắn dù chỉ một chút.
@@ -418,13 +357,10 @@
       </div>
     </section>
 
-    <!-- =======================================================
-         SECTION 2: DIỆN MẠO & PHONG CÁCH
-         ======================================================= -->
     <section id="wardrobe" class="section">
       <div class="section-head">
         <span class="sec-num">贰 · 衣袂</span>
-        <span class="sec-sub">༺ Phong cách &amp; Diện mạo ༻</span>
+        <span class="sec-sub">— Phong cách &amp; Diện mạo —</span>
         <h3 class="sec-title">Diện mạo thường nhật</h3>
       </div>
 
@@ -498,13 +434,10 @@
       </div>
     </section>
 
-    <!-- =======================================================
-         SECTION 3: KHÔNG GIAN THƯỢNG HẢI
-         ======================================================= -->
     <section id="locations" class="section">
       <div class="section-head">
         <span class="sec-num">叁 · 境域</span>
-        <span class="sec-sub">༺ Địa điểm chính ༻</span>
+        <span class="sec-sub">— Địa điểm chính —</span>
         <h3 class="sec-title">Bốn không gian Thượng Hải</h3>
       </div>
 
@@ -559,13 +492,10 @@
       </div>
     </section>
 
-    <!-- =======================================================
-         SECTION 4: THÓI QUEN & HỆ THỐNG GHI CHÉP
-         ======================================================= -->
     <section id="chronicle" class="section">
       <div class="section-head">
         <span class="sec-num">肆 · 笔录</span>
-        <span class="sec-sub">༺ Nhịp sống &amp; Nguyên tắc ༻</span>
+        <span class="sec-sub">— Nhịp sống &amp; Nguyên tắc —</span>
         <h3 class="sec-title">Thói quen &amp; Hệ thống ghi chép</h3>
       </div>
 
@@ -596,13 +526,10 @@
       </div>
     </section>
 
-    <!-- =======================================================
-         SECTION 5: DÀN NHÂN VẬT XUNG QUANH
-         ======================================================= -->
     <section id="npcs" class="section">
       <div class="section-head">
         <span class="sec-num">伍 · 群像</span>
-        <span class="sec-sub">༺ Dàn nhân vật phụ ༻</span>
+        <span class="sec-sub">— Dàn nhân vật phụ —</span>
         <h3 class="sec-title">Những người xung quanh</h3>
       </div>
 
@@ -641,13 +568,10 @@
       </div>
     </section>
 
-    <!-- =======================================================
-         SECTION 6: GIỌNG ĐIỆU & LỜI THOẠI
-         ======================================================= -->
     <section id="quotes" class="section">
       <div class="section-head">
         <span class="sec-num">陆 · 絮语</span>
-        <span class="sec-sub">༺ Giọng điệu nhân vật ༻</span>
+        <span class="sec-sub">— Giọng điệu nhân vật —</span>
         <h3 class="sec-title">Lời thoại thường ngày</h3>
       </div>
 
@@ -671,30 +595,46 @@
       </div>
     </section>
 
-    <!-- =======================================================
-         SECTION 7: LỆNH TƯƠNG TÁC (!tkb) & 4 VOICE MẪU
-         ======================================================= -->
     <section id="voice" class="section">
       <div class="section-head">
         <span class="sec-num">柒 · 声韵</span>
-        <span class="sec-sub">༺ Lệnh tương tác &amp; 4 Voice mẫu ༻</span>
-        <h3 class="sec-title">Lệnh !tkb &amp; Giọng nói nhân vật</h3>
+        <span class="sec-sub">— Âm thanh nhân vật —</span>
+        <h3 class="sec-title">Giọng nói Lâm Nhật Ngôn</h3>
       </div>
 
-      <div class="two-col-grid">
-        <article class="glass-card cmd-card">
+      <div class="glass-card voice-showcase">
+        <div class="voice-toolbar">
+          <p class="voice-desc">
+            ♱ Chất giọng nam trầm ổn định, ôn hòa nhưng rõ nét bản lĩnh của Lâm lão sư qua các lát cắt sinh hoạt tại Thượng Hải.
+          </p>
+          <div class="voice-actions">
+            <button id="voice-play-all" type="button" class="btn-primary sm">✦ Nghe lần lượt</button>
+            <button id="voice-stop-all" type="button" class="btn-secondary sm">✧ Dừng</button>
+          </div>
+        </div>
+
+        <div id="voice-list" class="voice-grid"></div>
+      </div>
+    </section>
+
+    <section id="command" class="section">
+      <div class="glass-card cmd-banner">
+        <div class="cmd-banner-left">
           <div class="cmd-head">
             <span class="cmd-pill">!tkb</span>
-            <span class="badge-mini">Lệnh tương tác</span>
+            <span class="badge-mini">Lệnh tương tác duy nhất</span>
           </div>
-          <h4>Thời gian biểu / Lịch trình Thăm khám</h4>
+          <h4>Thời gian biểu &amp; Lịch trình Thăm khám</h4>
           <p>
-            <code>!tkb</code> : Kích hoạt bảng <strong>Thời gian biểu / Lịch trình Thăm khám</strong> (giờ phiên tham vấn 50 phút tại Phòng 402 &amp; lịch uống thuốc nếu có).
+            Nhập lệnh <code>!tkb</code> trong cốt truyện để kích hoạt bảng <strong>Thời gian biểu / Lịch trình Thăm khám</strong>
+            (phiên tham vấn 50 phút tại Phòng 402 &amp; giờ uống thuốc nếu có).
           </p>
           <p class="cmd-note">
-            ✦ <em>Lưu ý:</em> Lệnh này <strong>CHỈ</strong> hoạt động nếu trong Hồ sơ bên dưới bạn thiết lập mình là <strong>Bệnh nhân</strong> có lịch hẹn tham vấn/uống thuốc tại Bệnh viện Thụy Kim. Nếu bạn là người ngoài, hệ thống sẽ tự động bỏ qua lệnh này.
+            ✦ <em>Lưu ý:</em> Lệnh này <strong>CHỈ</strong> hoạt động nếu trong Hồ sơ bạn thiết lập mình là <strong>Bệnh nhân</strong> có lịch hẹn tham vấn/uống thuốc tại Bệnh viện Thụy Kim. Nếu bạn là người ngoài, hệ thống sẽ tự động bỏ qua.
           </p>
+        </div>
 
+        <div class="cmd-banner-right">
           <button id="btn-toggle-tkb-demo" type="button" class="btn-secondary">
             ⌖ Xem mẫu hiển thị lệnh !tkb
           </button>
@@ -702,48 +642,27 @@
           <div id="tkb-demo-box" class="tkb-demo hidden">
             <div class="tkb-demo-title">📋 LỊCH TRÌNH THĂM KHÁM — BỆNH VIỆN THỤY KIM</div>
             <ul>
-              <li><strong>Thứ Hai &amp; Thứ Năm (09:00 – 09:50):</strong> Phiên tham vấn tâm lý 50 phút — Phòng 402 (Nhà trị liệu Lâm Nhật Ngôn).</li>
+              <li><strong>Thứ Hai &amp; Thứ Năm (09:00 – 09:50):</strong> Phiên tham vấn 50 phút — Phòng 402 (Nhà trị liệu Lâm Nhật Ngôn).</li>
               <li><strong>Đơn thuốc kèm theo (Bác sĩ Cố Hoài):</strong> Uống sau ăn sáng 30 phút &amp; trước khi ngủ lúc 22:00.</li>
             </ul>
           </div>
-        </article>
-
-        <article class="glass-card voice-card">
-          <div class="voice-head">
-            <h4>♱ 4 Voice mẫu của Lâm Nhật Ngôn</h4>
-            <p>Hỗ trợ chèn 4 link file âm thanh giọng nói trong <code>js/config.js</code>.</p>
-          </div>
-
-          <div class="voice-actions">
-            <button id="voice-play-all" type="button" class="btn-primary sm">✦ Nghe lần lượt</button>
-            <button id="voice-stop-all" type="button" class="btn-secondary sm">✧ Dừng</button>
-          </div>
-
-          <div id="voice-list" class="voice-list"></div>
-        </article>
+        </div>
       </div>
     </section>
 
-    <!-- =======================================================
-         SECTION 8: PHẦN HỒ SƠ CHIA RÕ 2 BLOCK
-         BLOCK 1: THIẾT LẬP CHAR & HƯỚNG DẪN
-         BLOCK 2: MẪU HỒ SƠ USER COPY (CHỈ TỪ PHẦN I ĐỊNH DANH)
-         ======================================================= -->
     <section id="guide" class="section">
       <div class="section-head">
         <span class="sec-num">捌 · 笺注</span>
-        <span class="sec-sub">༺ Khởi tạo hồ sơ ༻</span>
-        <h3 class="sec-title">Thiết lập nhân vật &amp; Biểu mẫu User</h3>
+        <span class="sec-sub">— Thiết lập mở màn —</span>
+        <h3 class="sec-title">Hướng dẫn điền &amp; Khởi tạo hồ sơ</h3>
       </div>
 
       <div class="guide-grid">
-        <!-- BLOCK 1: GIỚI THIỆU THIẾT LẬP CHAR & LƯU Ý -->
         <article class="glass-card guide-steps">
-          <div class="block-label">BLOCK 01 · GIỚI THIỆU THIẾT LẬP CHAR</div>
-          <h4 class="card-title">‿̩͙⊱༒︎༻ LƯU Ý CỐT LÕI VỀ {{CHAR}} ༺༒︎⊰‿̩͙</h4>
+          <div class="block-label">BLOCK 01 · THIẾT LẬP CỐ ĐỊNH CỦA {{CHAR}}</div>
+          <h4 class="card-title">♱ Lưu ý cốt lõi trước khi điền</h4>
 
           <div class="char-spec-box">
-            <p class="spec-intro"><strong>💡 Thiết lập cố định của Lâm Nhật Ngôn ({{char}}):</strong></p>
             <ul class="spec-bullets">
               <li>▸ <strong>29 tuổi | Cao 187 cm</strong> | Nhà Trị liệu Tâm lý Lâm sàng tại Khoa Tâm lý Lâm sàng — Bệnh viện Thụy Kim Thượng Hải.</li>
               <li>▸ <strong>Cách gọi:</strong> Mọi người mặc định gọi hắn là <em>“Lâm lão sư”</em> (Thầy Lâm).</li>
@@ -755,15 +674,15 @@
           <ol class="step-list">
             <li>
               <span class="num">01</span>
-              <div>Nhấn <strong>Sao chép mẫu</strong> ở Block 02 bên cạnh (chỉ gồm phần Hồ sơ User từ <em>I. Thông tin định danh</em>), hoặc nhấn <strong>Điền trực tiếp</strong> ngay trên web.</div>
+              <div>Nhấn <strong>Sao chép mẫu</strong> ở Block 02 bên cạnh (chỉ chứa phần Hồ sơ User từ <em>I. Thông tin định danh</em>), hoặc nhấn <strong>Điền trực tiếp</strong> ngay trên trang.</div>
             </li>
             <li>
               <span class="num">02</span>
-              <div>Điền thông tin của bạn vào các mục trong ngoặc vuông <code>[...]</code> hoặc ghi <code>[Tự động]</code>; độ tuổi bắt buộc từ <strong>23 – 28 tuổi</strong>.</div>
+              <div>Điền vào phần trong ngoặc vuông <code>[...]</code> hoặc ghi <code>[Tự động]</code>; độ tuổi nhân vật của bạn từ <strong>23 – 28 tuổi</strong>.</div>
             </li>
             <li>
               <span class="num">03</span>
-              <div>Mở liên kết <strong>Google AI Studio</strong> và dán toàn bộ phần hồ sơ đã điền để bắt đầu cuộc gặp gỡ tại Thượng Hải.</div>
+              <div>Mở liên kết <strong>Google AI Studio</strong> và dán toàn bộ hồ sơ đã điền vào khung chat để bắt đầu Turn 1.</div>
             </li>
           </ol>
 
@@ -772,15 +691,14 @@
           </a>
         </article>
 
-        <!-- BLOCK 2: HỒ SƠ ĐỂ COPY CỦA USER (CHỈ TỪ PHẦN I. THÔNG TIN ĐỊNH DANH) -->
         <article class="glass-card template-box">
-          <div class="block-label">BLOCK 02 · BẢN SAO CHÉP CHO USER</div>
+          <div class="block-label">BLOCK 02 · HỒ SƠ USER (CHỈ TỪ PHẦN I ĐỊNH DANH)</div>
           <div class="template-header">
-            <h4 class="card-title">✦ Hồ sơ User (Từ Phần I. Thông tin định danh)</h4>
+            <h4 class="card-title">✦ Biểu mẫu khởi tạo cho người chơi</h4>
             <div class="template-actions">
               <button id="btn-edit-template" type="button" class="btn-secondary sm">✎ Điền trực tiếp</button>
               <button id="btn-reset-template" type="button" class="btn-secondary sm">↺ Khôi phục</button>
-              <button id="btn-copy-template" type="button" class="btn-primary sm">༺✦ Sao chép mẫu</button>
+              <button id="btn-copy-template" type="button" class="btn-primary sm">✦ Sao chép mẫu</button>
             </div>
           </div>
 
@@ -798,17 +716,15 @@
     </section>
   </main>
 
-  <!-- FOOTER -->
   <footer class="site-footer glass-card">
     <div class="footer-seal">林</div>
-    <p class="footer-title">༺ Lâm Nhật Ngôn · Thượng Hải ༻</p>
+    <p class="footer-title">✦ Lâm Nhật Ngôn · Thượng Hải ✦</p>
     <p class="footer-orn">⋆⋅♱⋅⋆</p>
     <div class="footer-links">
       <a id="link-main-footer" href="#" class="nav-pill" target="_blank" rel="noopener noreferrer">≺✦ Website chính</a>
     </div>
   </footer>
 
-  <!-- LIGHTBOX MODAL (PHÓNG TO ẢNH) -->
   <div id="lightbox-modal" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to">
     <button id="lightbox-close" type="button" class="lightbox-close" aria-label="Đóng ảnh">Đóng ×</button>
     <div class="lightbox-inner">
@@ -817,7 +733,6 @@
     </div>
   </div>
 
-  <!-- TOAST THÔNG BÁO -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="js/config.js"></script>
