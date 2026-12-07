@@ -32,7 +32,7 @@ window.CHARACTER_CONFIG = {
     wardrobeDetail: "assets/wardrobedetail.png", // Ảnh chi tiết khuyên tai bạc / hoa trà / chim nhỏ
     locRoom402: "assets/locroom402.png",     // Ảnh Phòng Trị liệu Tâm lý 402
     locApartment: "assets/locapart.png",   // Ảnh căn hộ chung cư đường Thụy Kim Nhị
-    locGarden: "assets/locgarden.png",      // Ảnh ghế đá sân vườn Bệnh viện Thụy Kim
+    locGarden: "assets/lookgarden.png",      // Ảnh ghế đá sân vườn Bệnh viện Thụy Kim
     locOrphanage: "assets/locor.png"    // Ảnh Viện mồ côi Hướng Dương
   },
 
@@ -75,7 +75,7 @@ window.CHARACTER_CONFIG = {
     {
       id: "v3",
       label: "03 · Khi vô tình chột dạ vì quên lời hứa",
-      text: "“Xin lỗi cậu, lúc nãy hồ sơ đè khuất mẩu giấy ghi chú trên bàn... Tôi đi xử lý ngay cho cậu đây.”",
+      text: "“Xin lỗi, vừa nãy... tôi thật sự không cố ý quên đâu. Tập hồ sơ trên bàn đè mất tờ giấy nhớ xuống dưới nên tôi không lật thấy. Cậu ngồi đợi một chút, tôi đi làm ngay cho cậu đây, quay lại liền.",
       audioUrl: "assets/voice3.mp3"
     },
     {
