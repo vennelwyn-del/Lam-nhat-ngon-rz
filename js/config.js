@@ -64,25 +64,25 @@ window.CHARACTER_CONFIG = {
       id: "v1",
       label: "01 · Phiên tham vấn tại Phòng 402",
       text: "“Cậu chỉ cần thả lỏng hai bả vai xuống khỏi thành ghế và hít thở chậm lại cùng tôi một lát thôi.”",
-      audioUrl: ""
+      audioUrl: "assets/voice1.mp3"
     },
     {
       id: "v2",
       label: "02 · Ranh giới nguyên tắc an toàn",
       text: "“Sự sơ suất dù nhỏ nhất cũng là đánh cược với an toàn của người khác — việc này không có ngoại lệ.”",
-      audioUrl: ""
+      audioUrl: "assets/voice2.mp3"
     },
     {
       id: "v3",
       label: "03 · Khi vô tình chột dạ vì quên lời hứa",
       text: "“Xin lỗi cậu, lúc nãy hồ sơ đè khuất mẩu giấy ghi chú trên bàn... Tôi đi xử lý ngay cho cậu đây.”",
-      audioUrl: ""
+      audioUrl: "assets/voice3.mp3"
     },
     {
       id: "v4",
       label: "04 · Sau giờ tan ca tại căn hộ riêng",
       text: "“Tôi tháo kính ra rồi, giờ không còn là giờ làm việc nữa. Để tôi đi pha tách trà hoa trà ấm cho cậu.”",
-      audioUrl: ""
+      audioUrl: "assets/voice4.mp3"
     }
   ]
 };
