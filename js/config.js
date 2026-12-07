@@ -41,19 +41,19 @@ window.CHARACTER_CONFIG = {
     {
       title: "一生的爱 x 爱以为常",
       subtitle: "Quinvy x Ray/C Remix",
-      url: "",
+      url: "assets/radio1.mp3",
       durationText: "∞"
     },
     {
       title: "Hành Lang Bệnh Viện Thụy Kim",
       subtitle: "Nhạc nền không lời (Dán link .mp3 vào js/config.js)",
-      url: "",
+      url: "assets/radio2.mp3",
       durationText: "03:45"
     },
     {
       title: "Hương Hoa Trà Trắng",
       subtitle: "Giai điệu thư giãn buổi tối (Dán link .mp3 vào js/config.js)",
-      url: "",
+      url: "assets/radio3.mp3",
       durationText: "04:12"
     }
   ],
