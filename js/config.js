@@ -18,7 +18,7 @@ window.CHARACTER_CONFIG = {
   // Các đường dẫn liên kết ngoài
   links: {
     mainWebsite: "https://vennelwyn-del.github.io/", // Thay bằng link Website chính của bạn
-    aiStudio: "https://aistudio.google.com/"        // Thay bằng link Google AI Studio hoặc link prompt của bạn
+    aiStudio: "https://aistudio.google.com/"        // Thay bằng link Google AI Studio hoặc link bot của bạn
   },
 
   // Link hình ảnh (Để trống "" sẽ tự động hiển thị khung chữ Hán tối giản)
