@@ -33,7 +33,7 @@ window.CHARACTER_CONFIG = {
     locRoom402: "assets/locroom402.png",     // Ảnh Phòng Trị liệu Tâm lý 402
     locApartment: "assets/locapartment.png",   // Ảnh căn hộ chung cư đường Thụy Kim Nhị
     locGarden: "assets/locgarden.png",      // Ảnh ghế đá sân vườn Bệnh viện Thụy Kim
-    locOrphanage: "assets/locorphanage.png"    // Ảnh Viện mồ côi Hướng Dương
+    locOrphanage: "assets/locor.png"    // Ảnh Viện mồ côi Hướng Dương
   },
 
   // Danh sách phát Radio Thượng Hải FM (Hỗ trợ link .mp3 trực tiếp; để trống url sẽ bật âm thanh mưa nhẹ mặc định)
