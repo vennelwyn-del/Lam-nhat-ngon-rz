@@ -1,741 +1,1812 @@
-<!DOCTYPE html>
-<html lang="vi" data-theme="light">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#6BB5A6" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <title>Lâm Nhật Ngôn — Hồ sơ Thượng Hải | Bệnh Viện Thụy Kim</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;600;700&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&display=swap"
-    rel="stylesheet"
-  />
-  <link rel="stylesheet" href="css/style.css" />
-</head>
-<body>
-  <div id="bg-video-wrap" class="bg-media-layer" aria-hidden="true">
-    <div class="ambient-orbs">
-      <span class="orb orb-1"></span>
-      <span class="orb orb-2"></span>
-      <span class="orb orb-3"></span>
-    </div>
-    <video id="bg-video" class="bg-video hidden" autoplay loop muted playsinline></video>
-    <div class="bg-scrim"></div>
-  </div>
-
-  <section id="gate-intro" class="gate-intro" aria-label="Màn hình mở đầu">
-    <div class="gate-topbar">
-      <a id="link-main-gate" href="#" class="util-pill" target="_blank" rel="noopener noreferrer">
-        <span>≺✦</span> Website chính
-      </a>
-
-      <div class="gate-topbar-right">
-        <button id="gate-video-audio-btn" type="button" class="util-pill hidden" aria-pressed="false">
-          <span>▶</span> <span class="label">Tiếng video: Tắt</span>
-        </button>
-        <button id="gate-music-toggle" type="button" class="util-pill" aria-pressed="false">
-          <span>♪</span> <span class="label">Radio</span>
-        </button>
-        <button id="gate-theme-toggle" type="button" class="util-pill" aria-label="Đổi giao diện Sáng / Tối">
-          <span class="theme-icon">☾</span> <span class="theme-label">Chế độ Tối</span>
-        </button>
-      </div>
-    </div>
-
-    <div class="gate-center glass-card">
-      <div class="gate-vertical-seal" aria-hidden="true">
-        <span>林日言</span>
-        <span>·</span>
-        <span>上海瑞金</span>
-      </div>
-
-      <div class="gate-avatar-wrap">
-        <div class="gate-avatar-frame">
-          <img id="img-gate-avatar" src="" alt="Lâm Nhật Ngôn" class="hidden" />
-          <div class="img-fallback">
-            <span class="hanzi">林</span>
-            <small>402 · Thụy Kim</small>
-          </div>
-        </div>
-        <span class="seal-stamp" aria-hidden="true">林</span>
-      </div>
-
-      <p class="gate-meta">♱ Thượng Hải · Bệnh Viện Thụy Kim · Lâm Lão Sư ♱</p>
-      <h1 class="gate-title">Lâm Nhật Ngôn</h1>
-      <p class="gate-subtitle">✦ Lín Rìyán · Hồ sơ nhân vật ✦</p>
-
-      <p class="gate-quote">
-        “Trí nhớ hắn rất kém, hắn không thể nhớ thứ ánh sáng đầu tiên xuất hiện trước mắt.
-        Nhưng hắn lại theo đuổi một hình bóng vô tình đi qua.”
-      </p>
-
-      <div class="gate-actions">
-        <button id="btn-enter-music" type="button" class="btn-primary">
-          ✦ Mở hồ sơ &amp; Phát nhạc ✦
-        </button>
-        <button id="btn-enter-silent" type="button" class="btn-secondary">
-          ✧ Vào trang không bật nhạc
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <header id="navbar" class="navbar">
-    <div class="nav-inner">
-      <div class="nav-left">
-        <a id="link-main-nav" href="#" class="nav-pill" target="_blank" rel="noopener noreferrer" title="Về Website chính">
-          ≺✦ Website chính
-        </a>
-        <button id="btn-open-gate" type="button" class="nav-pill ghost" title="Mở lại Gate Intro">
-          ⌖ Gate Intro
-        </button>
-      </div>
-
-      <nav class="nav-links" aria-label="Điều hướng chính">
-        <a href="#profile">Hồ sơ</a>
-        <a href="#backstory">Backstory</a>
-        <a href="#wardrobe">Diện mạo</a>
-        <a href="#locations">Không gian</a>
-        <a href="#chronicle">Thói quen</a>
-        <a href="#npcs">Nhân vật</a>
-        <a href="#quotes">Lời thoại</a>
-        <a href="#voice">Voice</a>
-        <a href="#guide">Khởi tạo</a>
-      </nav>
-
-      <div class="nav-right">
-        <button id="nav-video-audio-btn" type="button" class="icon-pill hidden" title="Bật/tắt tiếng video nền" aria-pressed="false">
-          🔇
-        </button>
-
-        <div class="radio-wrapper">
-          <button id="radio-toggle-btn" type="button" class="nav-pill radio-btn" aria-expanded="false" aria-controls="radio-panel">
-            <span class="eq-dot" aria-hidden="true"></span>
-            <span>Radio</span>
-            <span class="caret">▾</span>
-          </button>
-
-          <div id="radio-panel" class="radio-panel glass-card hidden" role="region" aria-label="Trình phát nhạc Thượng Hải FM">
-            <div class="radio-header">
-              <span>✦ Thượng Hải FM · Radio</span>
-              <button id="radio-close-btn" type="button" class="icon-btn" aria-label="Đóng bảng nhạc">×</button>
-            </div>
-            <div class="radio-body">
-              <p id="radio-track-title" class="radio-title">Thượng Hải Đêm Mưa</p>
-              <p id="radio-track-sub" class="radio-sub">Âm thanh nền mặc định · Chỉnh link tại js/config.js</p>
-
-              <div class="radio-progress-wrap">
-                <input id="radio-progress" type="range" min="0" max="100" value="0" aria-label="Tiến độ bài hát" />
-                <div class="radio-time">
-                  <span id="radio-current-time">0:00</span>
-                  <span id="radio-duration">0:00</span>
-                </div>
-              </div>
-
-              <div class="radio-controls">
-                <button id="radio-prev" type="button" class="ctrl-btn" aria-label="Bài trước">◁</button>
-                <button id="radio-play" type="button" class="ctrl-btn play" aria-label="Phát hoặc Tạm dừng">▶</button>
-                <button id="radio-next" type="button" class="ctrl-btn" aria-label="Bài tiếp theo">▷</button>
-                <button id="radio-ambient-toggle" type="button" class="ctrl-btn ambient active" title="Âm thanh mưa nền dự phòng">♪</button>
-              </div>
-
-              <ul id="radio-playlist-list" class="radio-playlist"></ul>
-            </div>
-          </div>
-        </div>
-
-        <button id="nav-theme-toggle" type="button" class="icon-pill" aria-label="Đổi chế độ Sáng / Tối" title="Đổi chế độ Sáng / Tối">
-          ☾
-        </button>
-
-        <button id="nav-menu-btn" type="button" class="icon-pill mobile-only" aria-label="Mở menu điều hướng" aria-expanded="false">
-          ≡
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <div id="drawer-backdrop" class="drawer-backdrop hidden"></div>
-  <aside id="mobile-drawer" class="mobile-drawer glass-card" aria-label="Menu di động">
-    <div class="drawer-head">
-      <span class="drawer-brand">✦ 林日言 · Thượng Hải ✦</span>
-      <button id="drawer-close-btn" type="button" class="icon-btn" aria-label="Đóng menu">×</button>
-    </div>
-    <div class="drawer-links">
-      <a href="#profile" class="drawer-link">✦ Tổng quan nhân vật</a>
-      <a href="#backstory" class="drawer-link">✧ Backstory &amp; Hồ sơ</a>
-      <a href="#wardrobe" class="drawer-link">◈ Phong cách &amp; Diện mạo</a>
-      <a href="#locations" class="drawer-link">⌖ Không gian Thượng Hải</a>
-      <a href="#chronicle" class="drawer-link">♱ Thói quen &amp; Ghi chép</a>
-      <a href="#npcs" class="drawer-link">❖ Nhân vật xung quanh</a>
-      <a href="#quotes" class="drawer-link">❝ Giọng điệu đời thường</a>
-      <a href="#voice" class="drawer-link">♪ Giọng nói Lâm Nhật Ngôn</a>
-      <a href="#command" class="drawer-link">⌘ Lệnh tương tác !tkb</a>
-      <a href="#guide" class="drawer-link">✎ Thiết lập &amp; Mẫu User</a>
-    </div>
-    <div class="drawer-footer">
-      <a id="link-main-drawer" href="#" class="btn-secondary full" target="_blank" rel="noopener noreferrer">
-        ≺✦ Về Website chính
-      </a>
-    </div>
-  </aside>
-
-  <main class="container">
-    <section id="profile" class="section hero-section">
-      <div class="hero-editorial-grid">
-        <article class="glass-card hero-info-panel">
-          <div class="panel-header-bar">
-            <span class="tag-pill">林日言 · RUIJIN 402</span>
-            <div class="date-mark">
-              <strong>29</strong>
-              <span>TUỔI · TOP</span>
-            </div>
-          </div>
-
-          <h2 class="hero-name">Lâm Nhật Ngôn</h2>
-          <p class="hero-meta">✦ Lín Rìyán · Nhà Trị liệu Tâm lý Lâm sàng ✦</p>
-
-          <p class="hero-lead">
-            Phụ trách các phiên tham vấn 50 phút tại Phòng 402, Khoa Tâm lý Lâm sàng — Bệnh viện Thụy Kim Thượng Hải
-            (<em>Không phải Bác sĩ Y khoa, không kê đơn thuốc</em>). Dù ở nhánh <strong>BG (Nữ)</strong> hay <strong>BL (Nam)</strong>,
-            hắn luôn giữ vị thế <strong>TOP</strong>: điềm tĩnh, bao bọc nhưng cực kỳ nghiêm khắc khi chạm tới ranh giới an toàn.
-          </p>
-
-          <div class="ornament-divider" aria-hidden="true">─── ⋆⋅♱⋅⋆ ───</div>
-
-          <div class="stat-grid">
-            <div class="stat-item">
-              <span class="stat-label">✦ Chiều cao</span>
-              <strong class="stat-value">1m87</strong>
-            </div>
-            <div class="stat-item">
-              <span class="stat-label">✧ Mùi hương</span>
-              <strong class="stat-value">Hoa trà</strong>
-            </div>
-            <div class="stat-item">
-              <span class="stat-label">⌖ Xưng hô</span>
-              <strong class="stat-value">Lâm lão sư</strong>
-            </div>
-          </div>
-
-          <div class="palette-row">
-            <span class="palette-label">Sắc độ:</span>
-            <div class="palette-strip">
-              <span class="swatch" style="--sw:#6BB5A6" title="#6BB5A6"></span>
-              <span class="swatch" style="--sw:#9BC870" title="#9BC870"></span>
-              <span class="swatch" style="--sw:#CAD7A5" title="#CAD7A5"></span>
-              <span class="swatch" style="--sw:#C8E4D6" title="#C8E4D6"></span>
-              <span class="swatch" style="--sw:#94CDD8" title="#94CDD8"></span>
-            </div>
-            <span class="seal-inline">上海 · 白茶</span>
-          </div>
-
-          <div class="hero-cta-row">
-            <a id="link-ai-hero" href="#" class="btn-primary full" target="_blank" rel="noopener noreferrer">
-              ✦ Google AI Studio ↗
-            </a>
-            <a href="#guide" class="btn-secondary full">
-              ✎ Mẫu Hồ Sơ User
-            </a>
-          </div>
-        </article>
-
-        <div class="hero-right-stack">
-          <article class="glass-card hero-arch-panel">
-            <div class="arch-photo-frame zoomable" data-img-key="portrait" data-caption="Lâm Nhật Ngôn — Khoa Tâm lý Lâm sàng, Bệnh viện Thụy Kim Thượng Hải">
-              <img id="img-hero-portrait" src="" alt="Chân dung Lâm Nhật Ngôn" class="hidden" />
-              <div class="img-fallback tall">
-                <span class="hanzi">林日言</span>
-                <small>Thêm ảnh chân dung tại <code>js/config.js</code></small>
-              </div>
-              <span class="arch-badge-top">402 · SHANGHAI</span>
-              <span class="arch-caption">Ruijin Hospital · Room 402</span>
-              <span class="zoom-badge" aria-hidden="true">⤢</span>
-            </div>
-          </article>
-
-          <article class="glass-card hero-player-panel">
-            <div class="player-content-row">
-              <div class="player-thumb zoomable" data-img-key="scene" data-caption="Khung cảnh Thượng Hải — Bệnh viện Thụy Kim">
-                <img id="img-hero-scene" src="" alt="Khung cảnh Thượng Hải" class="hidden" />
-                <div class="img-fallback">
-                  <span class="hanzi-sm">瑞金</span>
-                </div>
-              </div>
-
-              <div class="player-controls-area">
-                <div class="player-meta-head">
-                  <strong id="hero-player-title" class="p-title">Thượng Hải Đêm Mưa</strong>
-                  <button id="hero-player-heart" type="button" class="p-icon-btn" aria-label="Yêu thích">♡</button>
-                </div>
-                <span id="hero-player-sub" class="p-sub">Thượng Hải FM · Radio nền</span>
-
-                <input id="hero-player-progress" class="p-slider" type="range" min="0" max="100" value="0" aria-label="Tiến độ nhạc" />
-
-                <div class="p-bottom-row">
-                  <span id="hero-player-cur" class="p-time">0:00</span>
-                  <div class="p-btn-group">
-                    <button id="hero-player-prev" type="button" class="p-icon-btn" aria-label="Bài trước">◁</button>
-                    <button id="hero-player-play" type="button" class="p-main-btn" aria-label="Phát hoặc Tạm dừng">▶</button>
-                    <button id="hero-player-next" type="button" class="p-icon-btn" aria-label="Bài kế">▷</button>
-                  </div>
-                  <span id="hero-player-dur" class="p-time">∞</span>
-                </div>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="backstory" class="section">
-      <div class="section-head">
-        <span class="sec-num">壹 · 档案</span>
-        <span class="sec-sub">— Backstory &amp; Hồ sơ —</span>
-        <h3 class="sec-title">Câu chuyện nền &amp; Nhân vật</h3>
-      </div>
-
-      <div class="two-col-grid">
-        <article class="glass-card prose-card">
-          <h4 class="card-title centered">✦ BACKSTORY ✦</h4>
-          <div class="prose-body">
-            <p>
-              Một kẻ không có quá khứ, lại càng không dám mơ tưởng đến tương lai. Viện mồ côi này là cái mầm nhỏ nhoi mà hắn nuôi dưỡng. Cho dù trong tuyệt vọng, hắn vẫn cố gắng tìm kiếm thứ ký ức mơ hồ. Giống như hạt bụi, đã lặng lẽ bị gió mang đi. Cuộc đời hắn nào có ánh sáng, ngay cả cái cây được hắn chăm đã lớn đến không thể nhận ra, cũng không thể che chắn cho hắn dù chỉ một chút.
-            </p>
-            <p class="highlight-line">
-              Lâm Nhật Ngôn đã lang thang từng ấy thời gian, giống như một kẻ đã chết.
-            </p>
-            <p>
-              Trí nhớ hắn rất kém, hắn không thể nhớ thứ ánh sáng đầu tiên xuất hiện trước mắt. Nhưng hắn lại theo đuổi một hình bóng vô tình đi qua.
-            </p>
-          </div>
-        </article>
-
-        <article class="glass-card info-card">
-          <h4 class="card-title">♱ Giới thiệu nhân vật</h4>
-          <dl class="info-list">
-            <div class="info-row">
-              <dt>Thông tin chung</dt>
-              <dd>29 tuổi | Cao 187 cm | Xưng hô mặc định: <strong>Lâm lão sư</strong> (Nhà trị liệu Lâm).</dd>
-            </div>
-            <div class="info-row">
-              <dt>Nghề nghiệp</dt>
-              <dd>
-                <strong>Nhà Trị liệu Tâm lý Lâm sàng</strong> (KHÔNG PHẢI Bác sĩ Y khoa, không kê đơn thuốc).
-                Phụ trách các phiên tham vấn tâm lý 50 phút tại Phòng 402, Khoa Tâm lý Lâm sàng, Bệnh viện Thụy Kim Thượng Hải.
-              </dd>
-            </div>
-            <div class="info-row">
-              <dt>Ngoại hình &amp; Khí chất</dt>
-              <dd>
-                Dáng người thanh mảnh nhưng bờ vai rộng, vững chãi. Mái tóc màu <strong>xám bạc nhạt</strong> bẩm sinh,
-                đôi mắt <strong>xanh xám tro</strong> tĩnh lặng. Tai trái luôn đeo một chiếc khuyên bạc dạng vòng cực mảnh.
-                Hắn có <strong>mùi hương hoa trà nhẹ</strong>, và <strong>CHỈ đeo kính gọng kim loại</strong> khi vào ca làm việc (như một ranh giới tâm lý).
-              </dd>
-            </div>
-            <div class="info-row">
-              <dt>Định vị cốt truyện (Cố định)</dt>
-              <dd>
-                Dù bạn chọn giới tính Nữ (BG) hay Nam (BL), Lâm Nhật Ngôn <strong>MẶC ĐỊNH LÀ TOP</strong> (Nam chính/Công).
-                Một người đàn ông 29 tuổi bao bọc, dịu dàng, nhưng mang bản lĩnh chiếm hữu mãnh liệt và cực kỳ nghiêm khắc khi chạm đến nguyên tắc an toàn.
-              </dd>
-            </div>
-            <div class="info-row">
-              <dt>Thói quen &amp; Yếu điểm</dt>
-              <dd>
-                Sở hữu hệ thống ghi chép 3 cấp độ (<em>Sổ bệnh án — Giấy rời/Điện thoại — Sổ tay cá nhân</em>) để bù đắp cho trí nhớ kém.
-                Đang sống tại một căn hộ cao cấp cùng một bé <strong>mèo trắng lông dài</strong>. Rất sợ bị chán ghét; mỗi khi lỡ quên một lời hứa,
-                đốt ngón tay hắn sẽ siết chặt đến trắng bệch vì chột dạ.
-              </dd>
-            </div>
-          </dl>
-        </article>
-      </div>
-    </section>
-
-    <section id="wardrobe" class="section">
-      <div class="section-head">
-        <span class="sec-num">贰 · 衣袂</span>
-        <span class="sec-sub">— Phong cách &amp; Diện mạo —</span>
-        <h3 class="sec-title">Diện mạo thường nhật</h3>
-      </div>
-
-      <div id="wardrobe-filters" class="filter-bar" role="tablist" aria-label="Lọc trang phục">
-        <button type="button" class="filter-chip active" data-filter="all">✦ Tất cả</button>
-        <button type="button" class="filter-chip" data-filter="work">Công sở</button>
-        <button type="button" class="filter-chip" data-filter="casual">Đời thường</button>
-        <button type="button" class="filter-chip" data-filter="detail">Chi tiết đặc trưng</button>
-      </div>
-
-      <div class="cards-grid-4">
-        <article class="glass-card media-card wardrobe-card" data-category="work">
-          <div class="media-thumb zoomable" data-img-key="wardrobeWork" data-caption="Áo blouse trắng &amp; Kính gọng kim loại mảnh khi vào ca làm việc">
-            <img data-src-key="wardrobeWork" src="" alt="Blouse trắng &amp; Kính gọng mảnh" class="hidden" />
-            <div class="img-fallback">
-              <span class="hanzi-sm">诊室</span>
-              <small>Blouse &amp; Kính mảnh</small>
-            </div>
-          </div>
-          <div class="media-body">
-            <span class="badge-mini">✦ Công sở</span>
-            <h4>Blouse trắng &amp; Kính gọng mảnh</h4>
-            <p>Chỉ đeo kính gọng kim loại mảnh trong ca làm việc tại Phòng 402 như một ranh giới tâm lý; tan ca lập tức tháo cất vào hộp.</p>
-          </div>
-        </article>
-
-        <article class="glass-card media-card wardrobe-card" data-category="work">
-          <div class="media-thumb zoomable" data-img-key="wardrobeCoat" data-caption="Áo măng tô dạ &amp; Sơ mi tối giản tại Thượng Hải">
-            <img data-src-key="wardrobeCoat" src="" alt="Măng tô &amp; Sơ mi" class="hidden" />
-            <div class="img-fallback">
-              <span class="hanzi-sm">外衣</span>
-              <small>Măng tô &amp; Sơ mi</small>
-            </div>
-          </div>
-          <div class="media-body">
-            <span class="badge-mini">♱ Công sở</span>
-            <h4>Sơ mi tối giản &amp; Măng tô dài</h4>
-            <p>Thiết kế cắt may gọn gàng, gam màu trầm tĩnh làm nổi bật vóc dáng 1m87 và bờ vai rộng vững chãi giữa chiều gió Thượng Hải.</p>
-          </div>
-        </article>
-
-        <article class="glass-card media-card wardrobe-card" data-category="casual">
-          <div class="media-thumb zoomable" data-img-key="wardrobeHome" data-caption="Áo len dệt kim mềm mại tại căn hộ riêng">
-            <img data-src-key="wardrobeHome" src="" alt="Trang phục ở nhà" class="hidden" />
-            <div class="img-fallback">
-              <span class="hanzi-sm">居家</span>
-              <small>Áo len &amp; Sưởi sàn</small>
-            </div>
-          </div>
-          <div class="media-body">
-            <span class="badge-mini">☾ Đời thường</span>
-            <h4>Áo len dệt kim tại căn hộ</h4>
-            <p>Không còn cặp kính ngăn cách, mái tóc xám bạc rủ mềm bên ánh mắt xanh xám tro, bình yên bên bé mèo trắng lông dài.</p>
-          </div>
-        </article>
-
-        <article class="glass-card media-card wardrobe-card" data-category="detail">
-          <div class="media-thumb zoomable" data-img-key="wardrobeDetail" data-caption="Khuyên tai bạc mảnh, mùi hoa trà &amp; chim nhỏ đậu tay">
-            <img data-src-key="wardrobeDetail" src="" alt="Khuyên bạc &amp; Hoa trà" class="hidden" />
-            <div class="img-fallback">
-              <span class="hanzi-sm">银环</span>
-              <small>Khuyên bạc &amp; Hoa trà</small>
-            </div>
-          </div>
-          <div class="media-body">
-            <span class="badge-mini">✧ Chi tiết</span>
-            <h4>Khuyên bạc &amp; Mùi hoa trà nhẹ</h4>
-            <p>Chiếc khuyên bạc vòng mảnh bên dái tai trái không bao giờ tháo. Khi ngồi lặng ở sân viện, chim nhỏ thường sà xuống đậu lên tay hắn.</p>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section id="locations" class="section">
-      <div class="section-head">
-        <span class="sec-num">叁 · 境域</span>
-        <span class="sec-sub">— Địa điểm chính —</span>
-        <h3 class="sec-title">Bốn không gian Thượng Hải</h3>
-      </div>
-
-      <div class="cards-grid-2">
-        <article class="glass-card loc-card">
-          <div class="loc-thumb zoomable" data-img-key="locRoom402" data-caption="Phòng Trị liệu Tâm lý 402 — Bệnh viện Thụy Kim">
-            <img data-src-key="locRoom402" src="" alt="Phòng 402" class="hidden" />
-            <div class="img-fallback"><span class="hanzi-sm">402</span></div>
-          </div>
-          <div class="loc-info">
-            <h4>Phòng Trị liệu Tâm lý 402</h4>
-            <span class="loc-sub">Khoa Tâm lý Lâm sàng · Bệnh viện Thụy Kim</span>
-            <p>Căn phòng cách âm ánh sáng vàng dịu với hai ghế sofa đặt chéo góc, nơi đặt sổ hồ sơ, hộp kính và những mẩu giấy ghi chú rời đè dưới đồ trên bàn.</p>
-          </div>
-        </article>
-
-        <article class="glass-card loc-card">
-          <div class="loc-thumb zoomable" data-img-key="locApartment" data-caption="Căn hộ chung cư cao cấp gần đường Thụy Kim Nhị">
-            <img data-src-key="locApartment" src="" alt="Căn hộ đường Thụy Kim Nhị" class="hidden" />
-            <div class="img-fallback"><span class="hanzi-sm">公寓</span></div>
-          </div>
-          <div class="loc-info">
-            <h4>Căn hộ gần đường Thụy Kim Nhị</h4>
-            <span class="loc-sub">Nơi ở riêng tư · Sưởi sàn ấm áp</span>
-            <p>Ngăn nắp tuyệt đối với khay gỗ để chìa khóa cố định ở huyền quan, giấy nhớ lịch chăm mèo trắng lông dài trên tủ lạnh và sổ tay cá nhân đầu giường.</p>
-          </div>
-        </article>
-
-        <article class="glass-card loc-card">
-          <div class="loc-thumb zoomable" data-img-key="locGarden" data-caption="Ghế đá khu vườn cổ thụ Bệnh viện Thụy Kim">
-            <img data-src-key="locGarden" src="" alt="Sân vườn Thụy Kim" class="hidden" />
-            <div class="img-fallback"><span class="hanzi-sm">庭院</span></div>
-          </div>
-          <div class="loc-info">
-            <h4>Ghế đá sân vườn Thụy Kim</h4>
-            <span class="loc-sub">Khoảng lặng giữa các ca làm việc</span>
-            <p>Góc nghỉ yên tĩnh dưới tán cây cổ thụ. Khi hắn ngồi lặng một mình và tháo kính day nhẹ thái dương, chim sẻ thường sà xuống đậu trên ngón tay hắn.</p>
-          </div>
-        </article>
-
-        <article class="glass-card loc-card">
-          <div class="loc-thumb zoomable" data-img-key="locOrphanage" data-caption="Viện mồ côi Hướng Dương — Ngoại ô Thượng Hải">
-            <img data-src-key="locOrphanage" src="" alt="Viện mồ côi Hướng Dương" class="hidden" />
-            <div class="img-fallback"><span class="hanzi-sm">向阳</span></div>
-          </div>
-          <div class="loc-info">
-            <h4>Viện mồ côi Hướng Dương</h4>
-            <span class="loc-sub">Ngoại ô Thượng Hải · Nơi lưu giữ quá khứ</span>
-            <p>Nơi nuôi lớn Lâm Nhật Ngôn từ thuở nhỏ và cũng là nơi hắn vẫn thầm lặng gửi phần lớn thu nhập về để chăm lo cho những đứa trẻ không nhà.</p>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section id="chronicle" class="section">
-      <div class="section-head">
-        <span class="sec-num">肆 · 笔录</span>
-        <span class="sec-sub">— Nhịp sống &amp; Nguyên tắc —</span>
-        <h3 class="sec-title">Thói quen &amp; Hệ thống ghi chép</h3>
-      </div>
-
-      <div class="timeline-grid">
-        <article class="glass-card step-card">
-          <span class="step-num">01</span>
-          <h4>Phiên tham vấn 50 phút</h4>
-          <p>Luôn tạo vùng an toàn bằng sự lắng nghe thấu cảm, dẫn dắt nhịp thở để thân chủ thả lỏng thay vì mổ xẻ lý thuyết khô khan.</p>
-        </article>
-
-        <article class="glass-card step-card">
-          <span class="step-num">02</span>
-          <h4>Hệ thống ghi chép 3 Cấp độ</h4>
-          <p>Ghi triệu chứng vào <strong>Sổ bệnh án</strong>; ghi việc vặt mới quen lên <strong>Giấy rời/Điện thoại</strong>; và chỉ cất giữ vào <strong>Sổ tay cá nhân</strong> khi thật sự để tâm.</p>
-        </article>
-
-        <article class="glass-card step-card">
-          <span class="step-num">03</span>
-          <h4>Bản lĩnh &amp; Sự nghiêm khắc</h4>
-          <p>Tuổi 29 chín chắn, tự lập. Sẽ thu lại sự ôn hòa và trở nên đanh thép, lạnh lùng ngay lập tức nếu có ai coi thường an toàn sinh mạng hay y đức.</p>
-        </article>
-
-        <article class="glass-card step-card">
-          <span class="step-num">04</span>
-          <h4>Chột dạ khi lỡ quên lời hứa</h4>
-          <p>Vì trí nhớ kém và nỗi sợ bị chán ghét, hễ lỡ quên một lời hứa, đốt ngón tay hắn sẽ siết chặt đến trắng bệch rồi vội vã đi bù đắp ngay.</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="npcs" class="section">
-      <div class="section-head">
-        <span class="sec-num">伍 · 群像</span>
-        <span class="sec-sub">— Dàn nhân vật phụ —</span>
-        <h3 class="sec-title">Những người xung quanh</h3>
-      </div>
-
-      <div class="cards-grid-2">
-        <article class="glass-card npc-card">
-          <div class="npc-head">
-            <h4>Bác sĩ Cố Hoài</h4>
-            <span class="badge-mini">33 tuổi · Bác sĩ Tâm thần</span>
-          </div>
-          <p>Đồng nghiệp phối hợp trực tiếp tại Bệnh viện Thụy Kim (phụ trách chẩn đoán y khoa và kê đơn thuốc). Biết rõ tật hay quên của Lâm Nhật Ngôn và luôn bảo vệ bạn thân.</p>
-        </article>
-
-        <article class="glass-card npc-card">
-          <div class="npc-head">
-            <h4>Tiểu Đường (Đường Nhu)</h4>
-            <span class="badge-mini">24 tuổi · Điều dưỡng &amp; Lễ tân</span>
-          </div>
-          <p>Phụ trách quầy trực ngoài hành lang Phòng 402 và sắp xếp lịch tham vấn 50 phút. Rất kính trọng tác phong chuẩn mực của Lâm lão sư.</p>
-        </article>
-
-        <article class="glass-card npc-card">
-          <div class="npc-head">
-            <h4>Bà Viện trưởng Chu</h4>
-            <span class="badge-mini">68 tuổi · Viện Hướng Dương</span>
-          </div>
-          <p>Người đã nuôi nấng Lâm Nhật Ngôn từ thời thơ ấu ở ngoại ô Thượng Hải và luôn dõi theo cuộc sống trưởng thành của hắn.</p>
-        </article>
-
-        <article class="glass-card npc-card">
-          <div class="npc-head">
-            <h4>Bé Mèo Trắng Lông Dài</h4>
-            <span class="badge-mini">Cư dân · Căn hộ Thụy Kim Nhị</span>
-          </div>
-          <p>Người bạn nhỏ ngoan ngoãn sống cùng hắn tại chung cư cao cấp, được chăm chút cẩn thận với máy cho ăn tự động và tờ lịch riêng dán trên tủ lạnh.</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="quotes" class="section">
-      <div class="section-head">
-        <span class="sec-num">陆 · 絮语</span>
-        <span class="sec-sub">— Giọng điệu nhân vật —</span>
-        <h3 class="sec-title">Lời thoại thường ngày</h3>
-      </div>
-
-      <div class="glass-card quote-showcase">
-        <div id="quote-tabs" class="filter-bar centered">
-          <button type="button" class="filter-chip active" data-quote-tab="therapy">Trong phiên trị liệu</button>
-          <button type="button" class="filter-chip" data-quote-tab="strict">Khi nghiêm khắc</button>
-          <button type="button" class="filter-chip" data-quote-tab="daily">Đời thường</button>
-          <button type="button" class="filter-chip" data-quote-tab="private">Khi mở lòng</button>
-        </div>
-
-        <blockquote class="quote-box">
-          <p id="quote-text" class="quote-main">
-            “Đừng cố ép mình phải tìm ra nguyên nhân ngay lúc này. Cậu chỉ cần thả lỏng hai bả vai xuống khỏi thành ghế, nhìn vào tán cây ngoài cửa sổ kia và hít thở chậm lại cùng tôi một lát thôi.”
-          </p>
-          <footer class="quote-footer">
-            <span id="quote-context">Phòng Trị liệu 402 · Bệnh viện Thụy Kim</span>
-            <span id="quote-meta">Lâm Nhật Ngôn</span>
-          </footer>
-        </blockquote>
-      </div>
-    </section>
-
-    <section id="voice" class="section">
-      <div class="section-head">
-        <span class="sec-num">柒 · 声韵</span>
-        <span class="sec-sub">— Âm thanh nhân vật —</span>
-        <h3 class="sec-title">Giọng nói Lâm Nhật Ngôn</h3>
-      </div>
-
-      <div class="glass-card voice-showcase">
-        <div class="voice-toolbar">
-          <p class="voice-desc">
-            ♱ Chất giọng nam trầm ổn định, ôn hòa nhưng rõ nét bản lĩnh của Lâm lão sư qua các lát cắt sinh hoạt tại Thượng Hải.
-          </p>
-          <div class="voice-actions">
-            <button id="voice-play-all" type="button" class="btn-primary sm">✦ Nghe lần lượt</button>
-            <button id="voice-stop-all" type="button" class="btn-secondary sm">✧ Dừng</button>
-          </div>
-        </div>
-
-        <div id="voice-list" class="voice-grid"></div>
-      </div>
-    </section>
-
-    <section id="command" class="section">
-      <div class="glass-card cmd-banner">
-        <div class="cmd-banner-left">
-          <div class="cmd-head">
-            <span class="cmd-pill">!tkb</span>
-            <span class="badge-mini">Lệnh tương tác duy nhất</span>
-          </div>
-          <h4>Thời gian biểu &amp; Lịch trình Thăm khám</h4>
-          <p>
-            Nhập lệnh <code>!tkb</code> trong cốt truyện để kích hoạt bảng <strong>Thời gian biểu / Lịch trình Thăm khám</strong>
-            (phiên tham vấn 50 phút tại Phòng 402 &amp; giờ uống thuốc nếu có).
-          </p>
-          <p class="cmd-note">
-            ✦ <em>Lưu ý:</em> Lệnh này <strong>CHỈ</strong> hoạt động nếu trong Hồ sơ bạn thiết lập mình là <strong>Bệnh nhân</strong> có lịch hẹn tham vấn/uống thuốc tại Bệnh viện Thụy Kim. Nếu bạn là người ngoài, hệ thống sẽ tự động bỏ qua.
-          </p>
-        </div>
-
-        <div class="cmd-banner-right">
-          <button id="btn-toggle-tkb-demo" type="button" class="btn-secondary">
-            ⌖ Xem mẫu hiển thị lệnh !tkb
-          </button>
-
-          <div id="tkb-demo-box" class="tkb-demo hidden">
-            <div class="tkb-demo-title">📋 LỊCH TRÌNH THĂM KHÁM — BỆNH VIỆN THỤY KIM</div>
-            <ul>
-              <li><strong>Thứ Hai &amp; Thứ Năm (09:00 – 09:50):</strong> Phiên tham vấn 50 phút — Phòng 402 (Nhà trị liệu Lâm Nhật Ngôn).</li>
-              <li><strong>Đơn thuốc kèm theo (Bác sĩ Cố Hoài):</strong> Uống sau ăn sáng 30 phút &amp; trước khi ngủ lúc 22:00.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="guide" class="section">
-      <div class="section-head">
-        <span class="sec-num">捌 · 笺注</span>
-        <span class="sec-sub">— Thiết lập mở màn —</span>
-        <h3 class="sec-title">Hướng dẫn điền &amp; Khởi tạo hồ sơ</h3>
-      </div>
-
-      <div class="guide-grid">
-        <article class="glass-card guide-steps">
-          <div class="block-label">BLOCK 01 · THIẾT LẬP CỐ ĐỊNH CỦA {{CHAR}}</div>
-          <h4 class="card-title">♱ Lưu ý cốt lõi trước khi điền</h4>
-
-          <div class="char-spec-box">
-            <ul class="spec-bullets">
-              <li>▸ <strong>29 tuổi | Cao 187 cm</strong> | Nhà Trị liệu Tâm lý Lâm sàng tại Khoa Tâm lý Lâm sàng — Bệnh viện Thụy Kim Thượng Hải.</li>
-              <li>▸ <strong>Cách gọi:</strong> Mọi người mặc định gọi hắn là <em>“Lâm lão sư”</em> (Thầy Lâm).</li>
-              <li>▸ <strong>Vị trí cố định (18+):</strong> Dù bạn chọn Nữ (BG) hay Nam (BL), Lâm Nhật Ngôn đều <strong>MẶC ĐỊNH LÀ TOP</strong> (Công / Nam chính chủ động).</li>
-              <li>▸ <strong>Mối quan hệ khởi điểm:</strong> Hai người hoàn toàn là <strong>NGƯỜI DƯNG XA LẠ</strong> khi bắt đầu câu chuyện.</li>
-            </ul>
-          </div>
-
-          <ol class="step-list">
-            <li>
-              <span class="num">01</span>
-              <div>Nhấn <strong>Sao chép mẫu</strong> ở Block 02 bên cạnh (chỉ chứa phần Hồ sơ User từ <em>I. Thông tin định danh</em>), hoặc nhấn <strong>Điền trực tiếp</strong> ngay trên trang.</div>
-            </li>
-            <li>
-              <span class="num">02</span>
-              <div>Điền vào phần trong ngoặc vuông <code>[...]</code> hoặc ghi <code>[Tự động]</code>; độ tuổi nhân vật của bạn từ <strong>23 – 28 tuổi</strong>.</div>
-            </li>
-            <li>
-              <span class="num">03</span>
-              <div>Mở liên kết <strong>Google AI Studio</strong> và dán toàn bộ hồ sơ đã điền vào khung chat để bắt đầu Turn 1.</div>
-            </li>
-          </ol>
-
-          <a id="link-ai-guide" href="#" class="btn-primary full" target="_blank" rel="noopener noreferrer">
-            ✦ Mở Google AI Studio ↗
-          </a>
-        </article>
-
-        <article class="glass-card template-box">
-          <div class="block-label">BLOCK 02 · HỒ SƠ USER (CHỈ TỪ PHẦN I ĐỊNH DANH)</div>
-          <div class="template-header">
-            <h4 class="card-title">✦ Biểu mẫu khởi tạo cho người chơi</h4>
-            <div class="template-actions">
-              <button id="btn-edit-template" type="button" class="btn-secondary sm">✎ Điền trực tiếp</button>
-              <button id="btn-reset-template" type="button" class="btn-secondary sm">↺ Khôi phục</button>
-              <button id="btn-copy-template" type="button" class="btn-primary sm">✦ Sao chép mẫu</button>
-            </div>
-          </div>
-
-          <div class="template-content-wrap">
-            <pre id="profile-template-pre" class="template-pre"></pre>
-            <textarea
-              id="profile-template-editor"
-              class="template-editor hidden"
-              spellcheck="false"
-              aria-label="Chỉnh sửa trực tiếp hồ sơ người chơi"
-            ></textarea>
-          </div>
-        </article>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer glass-card">
-    <div class="footer-seal">林</div>
-    <p class="footer-title">✦ Lâm Nhật Ngôn · Thượng Hải ✦</p>
-    <p class="footer-orn">⋆⋅♱⋅⋆</p>
-    <div class="footer-links">
-      <a id="link-main-footer" href="#" class="nav-pill" target="_blank" rel="noopener noreferrer">≺✦ Website chính</a>
-    </div>
-  </footer>
-
-  <div id="lightbox-modal" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to">
-    <button id="lightbox-close" type="button" class="lightbox-close" aria-label="Đóng ảnh">Đóng ×</button>
-    <div class="lightbox-inner">
-      <img id="lightbox-img" src="" alt="" />
-      <p id="lightbox-caption" class="lightbox-caption"></p>
-    </div>
-  </div>
-
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
-
-  <script src="js/config.js"></script>
-  <script src="js/app.js"></script>
-</body>
-</html>
+/* ==========================================================================
+   LÂM NHẬT NGÔN — EDITORIAL FROSTED GLASSMORPHISM OVER VIDEO BACKGROUND
+   Palette: #6BB5A6 · #9BC870 · #CAD7A5 · #C8E4D6 · #94CDD8
+   Tương thích Android, iOS Safari, Tablet & Laptop/PC (Light & Dark Mode)
+   ========================================================================== */
+
+:root {
+  --pal-teal: #6BB5A6;
+  --pal-lime: #9BC870;
+  --pal-celadon: #CAD7A5;
+  --pal-mint: #C8E4D6;
+  --pal-aqua: #94CDD8;
+
+  /* Light Mode */
+  --bg-base: #EEF6F4;
+  --glass-bg: rgba(255, 255, 255, 0.58);
+  --glass-bg-strong: rgba(255, 255, 255, 0.82);
+  --glass-soft: rgba(200, 228, 214, 0.34);
+  --glass-code: rgba(255, 255, 255, 0.48);
+  --scrim-overlay: rgba(242, 249, 247, 0.2);
+
+  --text-primary: #102420;
+  --text-secondary: #2F4F49;
+  --text-muted: #55766F;
+
+  --accent-primary: #3D8A7B;
+  --accent-secondary: #689943;
+  --accent-aqua: #4697A8;
+
+  --glass-border: rgba(255, 255, 255, 0.78);
+  --glass-border-accent: rgba(107, 181, 166, 0.46);
+  --glass-shine: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --shadow-soft: 0 12px 32px rgba(18, 52, 46, 0.09);
+  --shadow-float: 0 20px 48px rgba(14, 44, 39, 0.16);
+
+  --font-sans: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-serif: 'Noto Serif', Georgia, serif;
+  --font-han: 'Noto Serif SC', 'Songti SC', serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --radius-xl: 26px;
+  --radius-lg: 20px;
+  --radius-md: 15px;
+  --radius-sm: 11px;
+  --nav-h: 62px;
+}
+
+html[data-theme="dark"] {
+  --bg-base: #081211;
+  --glass-bg: rgba(13, 27, 25, 0.58);
+  --glass-bg-strong: rgba(13, 28, 25, 0.84);
+  --glass-soft: rgba(107, 181, 166, 0.14);
+  --glass-code: rgba(8, 18, 17, 0.58);
+  --scrim-overlay: rgba(6, 14, 13, 0.42);
+
+  --text-primary: #ECF5F2;
+  --text-secondary: #C2DCD5;
+  --text-muted: #84ACA3;
+
+  --accent-primary: #6BB5A6;
+  --accent-secondary: #9BC870;
+  --accent-aqua: #94CDD8;
+
+  --glass-border: rgba(200, 228, 214, 0.22);
+  --glass-border-accent: rgba(148, 205, 216, 0.42);
+  --glass-shine: inset 0 1px 0 rgba(200, 228, 214, 0.16);
+  --shadow-soft: 0 14px 36px rgba(0, 0, 0, 0.38);
+  --shadow-float: 0 24px 56px rgba(0, 0, 0, 0.56);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--nav-h) + 18px);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.68;
+  color: var(--text-primary);
+  background-color: var(--bg-base);
+  overflow-x: hidden;
+  transition: background-color 0.35s ease, color 0.35s ease;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ==========================================================================
+   VIDEO NỀN & ORBS DỰ PHÒNG
+   ========================================================================== */
+.bg-media-layer {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background-color: var(--bg-base);
+}
+
+.bg-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bg-scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--scrim-overlay);
+  transition: background-color 0.35s ease;
+}
+
+.ambient-orbs {
+  position: absolute;
+  inset: 0;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(88px);
+  opacity: 0.52;
+}
+
+html[data-theme="dark"] .orb {
+  opacity: 0.24;
+}
+
+.orb-1 {
+  width: 48vw;
+  height: 48vw;
+  max-width: 600px;
+  max-height: 600px;
+  background: radial-gradient(circle, var(--pal-mint), var(--pal-aqua));
+  top: -12%;
+  left: -8%;
+}
+
+.orb-2 {
+  width: 44vw;
+  height: 44vw;
+  max-width: 540px;
+  max-height: 540px;
+  background: radial-gradient(circle, var(--pal-celadon), var(--pal-lime));
+  top: 34%;
+  right: -10%;
+}
+
+.orb-3 {
+  width: 46vw;
+  height: 46vw;
+  max-width: 580px;
+  max-height: 580px;
+  background: radial-gradient(circle, var(--pal-teal), var(--pal-mint));
+  bottom: -14%;
+  left: 16%;
+}
+
+/* ==========================================================================
+   KÍNH MỜ & NÚT BẤM
+   ========================================================================== */
+.glass-card {
+  position: relative;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-soft), var(--glass-shine);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  transition: transform 0.24s ease, border-color 0.24s ease, background-color 0.35s ease;
+}
+
+.btn-primary,
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 0.89rem;
+  font-weight: 500;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--pal-teal), var(--accent-aqua));
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(107, 181, 166, 0.32);
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+.btn-secondary {
+  background: var(--glass-soft);
+  color: var(--text-primary);
+  border-color: var(--glass-border-accent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.btn-secondary:hover {
+  border-color: var(--accent-primary);
+}
+
+.btn-primary.sm,
+.btn-secondary.sm {
+  min-height: 36px;
+  padding: 6px 14px;
+  font-size: 0.82rem;
+}
+
+.btn-primary.full,
+.btn-secondary.full {
+  width: 100%;
+}
+
+.util-pill,
+.nav-pill,
+.icon-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--text-primary);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: all 0.2s ease;
+}
+
+.util-pill:hover,
+.nav-pill:hover,
+.icon-pill:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+.nav-pill.ghost {
+  background: transparent;
+}
+
+.icon-pill {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  font-size: 1rem;
+}
+
+.icon-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 1.35rem;
+  line-height: 1;
+  padding: 4px 8px;
+}
+
+/* ==========================================================================
+   GATE INTRO OVERLAY
+   ========================================================================== */
+.gate-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: calc(14px + env(safe-area-inset-top)) 16px calc(22px + env(safe-area-inset-bottom));
+  background: rgba(12, 26, 23, 0.16);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  overflow-y: auto;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.gate-intro.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.gate-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+}
+
+.gate-topbar-right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.gate-center {
+  max-width: 600px;
+  width: 100%;
+  margin: auto;
+  padding: 32px 24px;
+  text-align: center;
+}
+
+.gate-vertical-seal {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  font-family: var(--font-han);
+  font-size: 0.86rem;
+  letter-spacing: 0.2em;
+  color: var(--text-muted);
+}
+
+.gate-avatar-wrap {
+  position: relative;
+  width: 126px;
+  height: 126px;
+  margin: 0 auto 16px;
+}
+
+.gate-avatar-frame {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--glass-border-accent);
+  background: var(--glass-soft);
+  box-shadow: var(--shadow-float);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gate-avatar-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.seal-stamp {
+  position: absolute;
+  right: 0;
+  bottom: 2px;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--pal-teal), var(--pal-lime));
+  color: #fff;
+  font-family: var(--font-han);
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--glass-border);
+}
+
+.gate-meta {
+  font-size: 0.83rem;
+  color: var(--accent-primary);
+  margin: 0 0 6px;
+}
+
+.gate-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.95rem, 5vw, 2.9rem);
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.15;
+}
+
+.gate-subtitle {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  margin: 6px 0 14px;
+}
+
+.gate-quote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--text-secondary);
+  font-size: 0.96rem;
+  max-width: 490px;
+  margin: 0 auto 22px;
+}
+
+.gate-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* ==========================================================================
+   STICKY NAVBAR & RADIO
+   ========================================================================== */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 400;
+  padding-top: env(safe-area-inset-top);
+  background: var(--glass-bg-strong);
+  border-bottom: 1px solid var(--glass-border);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+}
+
+.nav-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  height: var(--nav-h);
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.nav-left,
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.nav-links::-webkit-scrollbar {
+  display: none;
+}
+
+.nav-links a {
+  font-size: 0.83rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  padding: 6px 2px;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--accent-primary);
+  border-bottom-color: var(--accent-primary);
+}
+
+.mobile-only {
+  display: none;
+}
+
+.radio-wrapper {
+  position: relative;
+}
+
+.eq-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-muted);
+}
+
+.radio-btn.is-playing .eq-dot {
+  background: var(--pal-lime);
+  box-shadow: 0 0 0 4px rgba(155, 200, 112, 0.3);
+  animation: pulseDot 1.6s infinite;
+}
+
+@keyframes pulseDot {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.22); }
+}
+
+.radio-panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 310px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  z-index: 500;
+}
+
+.radio-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--accent-primary);
+  border-bottom: 1px solid var(--glass-border);
+  background: var(--glass-soft);
+}
+
+.radio-body {
+  padding: 14px;
+}
+
+.radio-title {
+  margin: 0;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.radio-sub {
+  margin: 3px 0 12px;
+  font-size: 0.77rem;
+  color: var(--text-muted);
+}
+
+.radio-progress-wrap input[type="range"],
+.p-slider {
+  width: 100%;
+  accent-color: var(--pal-teal);
+  cursor: pointer;
+}
+
+.radio-time,
+.p-time {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+.radio-time {
+  display: flex;
+  justify-content: space-between;
+}
+
+.radio-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 12px 0;
+}
+
+.ctrl-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-soft);
+  color: var(--text-primary);
+  display: grid;
+  place-items: center;
+  font-size: 0.88rem;
+}
+
+.ctrl-btn.play {
+  width: 42px;
+  height: 42px;
+  background: linear-gradient(135deg, var(--pal-teal), var(--pal-aqua));
+  color: #fff;
+  border-color: transparent;
+}
+
+.ctrl-btn.ambient.active {
+  border-color: var(--pal-lime);
+  color: var(--accent-secondary);
+}
+
+.radio-playlist {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 8px 0 0;
+  border-top: 1px solid var(--glass-border);
+  max-height: 132px;
+  overflow-y: auto;
+}
+
+.radio-playlist li {
+  padding: 6px 8px;
+  border-radius: 8px;
+  font-size: 0.79rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.radio-playlist li:hover,
+.radio-playlist li.active {
+  background: var(--glass-soft);
+  color: var(--accent-primary);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   MOBILE DRAWER
+   ========================================================================== */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 18, 17, 0.45);
+  z-index: 650;
+  backdrop-filter: blur(4px);
+}
+
+.mobile-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(82vw, 310px);
+  z-index: 700;
+  border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+  padding: calc(16px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transform: translateX(105%);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mobile-drawer.open {
+  transform: translateX(0);
+}
+
+.drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.drawer-brand {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  color: var(--accent-primary);
+}
+
+.drawer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 12px 0 auto;
+  overflow-y: auto;
+}
+
+.drawer-link {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.91rem;
+  font-weight: 500;
+}
+
+.drawer-link:hover {
+  background: var(--glass-soft);
+  color: var(--accent-primary);
+}
+
+/* ==========================================================================
+   CONTAINER & SECTION HEADERS
+   ========================================================================== */
+.container {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 24px 16px 52px;
+}
+
+.section {
+  margin-bottom: 54px;
+}
+
+.section-head {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.sec-num {
+  display: block;
+  font-family: var(--font-han);
+  font-size: 0.84rem;
+  letter-spacing: 0.22em;
+  color: var(--accent-primary);
+}
+
+.sec-sub {
+  display: block;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin: 2px 0 4px;
+}
+
+.sec-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.42rem, 3vw, 1.98rem);
+  margin: 0;
+}
+
+/* ==========================================================================
+   HERO SECTION (CÂN ĐỐI, KHÔNG ĐÈ CHỮ)
+   ========================================================================== */
+.hero-editorial-grid {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 20px;
+  align-items: stretch;
+}
+
+.hero-info-panel {
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.panel-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.tag-pill {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--glass-soft);
+  border: 1px solid var(--glass-border-accent);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  color: var(--accent-primary);
+}
+
+.date-mark {
+  text-align: right;
+  line-height: 1.05;
+}
+
+.date-mark strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.65rem;
+}
+
+.date-mark span {
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+}
+
+.hero-name {
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 3.6vw, 2.65rem);
+  margin: 0;
+  line-height: 1.14;
+}
+
+.hero-meta {
+  color: var(--accent-primary);
+  font-weight: 500;
+  font-size: 0.89rem;
+  margin: 6px 0 12px;
+}
+
+.hero-lead {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+}
+
+.ornament-divider {
+  margin: 18px 0;
+  text-align: center;
+  color: var(--text-muted);
+  letter-spacing: 0.24em;
+  font-size: 0.82rem;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.stat-item {
+  background: var(--glass-soft);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+}
+
+.stat-label {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.stat-value {
+  font-size: 0.93rem;
+}
+
+.palette-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 16px 0;
+}
+
+.palette-label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.palette-strip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.swatch {
+  width: 16px;
+  height: 16px;
+  border-radius: 5px;
+  background: var(--sw);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.seal-inline {
+  font-family: var(--font-han);
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+}
+
+.hero-cta-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+/* Cột phải Hero: Vòm ảnh + Player sạch gọn */
+.hero-right-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.hero-arch-panel {
+  padding: 14px;
+}
+
+.arch-photo-frame {
+  position: relative;
+  border-radius: 180px 180px 20px 20px;
+  overflow: hidden;
+  border: 1px solid var(--glass-border-accent);
+  aspect-ratio: 4 / 4.4;
+  background: var(--glass-soft);
+}
+
+.arch-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.arch-badge-top {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(10px);
+  white-space: nowrap;
+}
+
+.arch-caption {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  font-size: 0.74rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(10px);
+}
+
+.hero-player-panel {
+  padding: 14px 16px;
+}
+
+.player-content-row {
+  display: grid;
+  grid-template-columns: 78px 1fr;
+  gap: 14px;
+  align-items: center;
+}
+
+.player-thumb {
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-soft);
+}
+
+.player-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.player-controls-area {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.player-meta-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.p-title {
+  font-size: 0.92rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.p-sub {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin: 1px 0 6px;
+}
+
+.p-bottom-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.p-btn-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.p-icon-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  padding: 4px 8px;
+}
+
+.p-main-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: linear-gradient(135deg, var(--pal-teal), var(--pal-aqua));
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 0.8rem;
+}
+
+/* ==========================================================================
+   FALLBACK & ZOOM
+   ========================================================================== */
+.img-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 10px;
+  color: var(--text-muted);
+  background: linear-gradient(145deg, rgba(200, 228, 214, 0.36), rgba(148, 205, 216, 0.24));
+}
+
+html[data-theme="dark"] .img-fallback {
+  background: linear-gradient(145deg, rgba(107, 181, 166, 0.16), rgba(148, 205, 216, 0.08));
+}
+
+.img-fallback .hanzi {
+  font-family: var(--font-han);
+  font-size: 2rem;
+  color: var(--accent-primary);
+}
+
+.img-fallback .hanzi-sm {
+  font-family: var(--font-han);
+  font-size: 1.35rem;
+  color: var(--accent-primary);
+}
+
+.img-fallback small {
+  margin-top: 4px;
+  font-size: 0.74rem;
+}
+
+.zoomable {
+  cursor: zoom-in;
+}
+
+.zoom-badge {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
+  display: grid;
+  place-items: center;
+  font-size: 0.84rem;
+}
+
+/* ==========================================================================
+   SECTIONS & GRIDS
+   ========================================================================== */
+.two-col-grid,
+.cards-grid-2,
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.cards-grid-4,
+.timeline-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.prose-card,
+.info-card,
+.guide-steps,
+.template-box,
+.voice-showcase,
+.cmd-banner {
+  padding: 24px;
+}
+
+.card-title {
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  margin: 0 0 14px;
+  color: var(--accent-primary);
+}
+
+.card-title.centered {
+  text-align: center;
+}
+
+.prose-body p {
+  margin: 0 0 13px;
+  color: var(--text-secondary);
+}
+
+.prose-body p:last-child {
+  margin-bottom: 0;
+}
+
+.highlight-line {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--text-primary) !important;
+  padding-left: 14px;
+  border-left: 3px solid var(--pal-teal);
+}
+
+.info-list {
+  margin: 0;
+}
+
+.info-row {
+  padding: 9px 0;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.info-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.info-row dt {
+  font-size: 0.81rem;
+  font-weight: 600;
+  color: var(--accent-primary);
+  margin-bottom: 2px;
+}
+
+.info-row dd {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.filter-chip {
+  min-height: 36px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  color: var(--text-secondary);
+  font-size: 0.83rem;
+  font-weight: 500;
+  backdrop-filter: blur(12px);
+}
+
+.filter-chip.active,
+.filter-chip:hover {
+  background: linear-gradient(135deg, var(--pal-teal), var(--pal-aqua));
+  color: #fff;
+  border-color: transparent;
+}
+
+.media-card {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.media-thumb {
+  aspect-ratio: 4 / 3;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.media-thumb img,
+.loc-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.media-body {
+  padding: 15px;
+}
+
+.badge-mini {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--glass-soft);
+  color: var(--accent-primary);
+  border: 1px solid var(--glass-border);
+}
+
+.media-body h4 {
+  margin: 9px 0 6px;
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+}
+
+.media-body p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+.loc-card {
+  display: grid;
+  grid-template-columns: 118px 1fr;
+  gap: 15px;
+  padding: 15px;
+  align-items: center;
+}
+
+.loc-thumb {
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+}
+
+.loc-info h4 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+}
+
+.loc-sub {
+  display: block;
+  font-size: 0.77rem;
+  color: var(--accent-primary);
+  margin: 3px 0 6px;
+}
+
+.loc-info p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+}
+
+.step-card,
+.npc-card {
+  padding: 20px;
+}
+
+.step-num {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--accent-primary);
+  margin-bottom: 8px;
+}
+
+.step-card h4,
+.npc-head h4 {
+  margin: 0 0 8px;
+  font-family: var(--font-serif);
+  font-size: 1.04rem;
+}
+
+.npc-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.npc-head h4 {
+  margin: 0;
+}
+
+.step-card p,
+.npc-card p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.quote-showcase {
+  padding: 26px;
+}
+
+.quote-box {
+  margin: 0 auto;
+  max-width: 760px;
+  text-align: center;
+}
+
+.quote-main {
+  font-family: var(--font-serif);
+  font-size: clamp(1.04rem, 2.2vw, 1.28rem);
+  font-style: italic;
+  line-height: 1.75;
+  margin: 0 0 16px;
+}
+
+.quote-footer {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  font-size: 0.83rem;
+  color: var(--accent-primary);
+}
+
+/* ==========================================================================
+   VOICE SHOWCASE (THIẾT KẾ GỌN GÀNG, THANH LỊCH)
+   ========================================================================== */
+.voice-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.voice-desc {
+  margin: 0;
+  font-size: 0.89rem;
+  color: var(--text-secondary);
+  max-width: 640px;
+}
+
+.voice-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.voice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.voice-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 15px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--glass-border);
+  background: var(--glass-soft);
+  text-align: left;
+  width: 100%;
+  color: var(--text-primary);
+  transition: border-color 0.2s, background-color 0.2s, transform 0.2s;
+}
+
+.voice-item:hover {
+  border-color: var(--glass-border-accent);
+  transform: translateY(-1px);
+}
+
+.voice-item.active {
+  border-color: var(--accent-primary);
+  background: rgba(107, 181, 166, 0.2);
+}
+
+.voice-play-icon {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--pal-teal), var(--pal-aqua));
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 0.78rem;
+  box-shadow: 0 4px 12px rgba(107, 181, 166, 0.28);
+}
+
+.voice-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.voice-meta strong {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--accent-primary);
+  margin-bottom: 2px;
+}
+
+.voice-meta span {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   COMMAND BANNER (!tkb)
+   ========================================================================== */
+.cmd-banner {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 20px;
+  align-items: center;
+}
+
+.cmd-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.cmd-pill {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--pal-teal), var(--pal-lime));
+  color: #fff;
+}
+
+.cmd-banner h4 {
+  margin: 0 0 8px;
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+}
+
+.cmd-banner p {
+  margin: 0 0 10px;
+  font-size: 0.89rem;
+  color: var(--text-secondary);
+}
+
+.cmd-note {
+  margin: 0 !important;
+  padding: 10px 13px;
+  border-radius: var(--radius-sm);
+  background: var(--glass-soft);
+  border-left: 3px solid var(--pal-aqua);
+}
+
+.tkb-demo {
+  margin-top: 12px;
+  padding: 13px;
+  border-radius: var(--radius-sm);
+  border: 1px dashed var(--glass-border-accent);
+  background: var(--glass-code);
+  font-size: 0.84rem;
+}
+
+.tkb-demo-title {
+  font-weight: 600;
+  color: var(--accent-primary);
+  margin-bottom: 6px;
+}
+
+.tkb-demo ul {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   GUIDE SECTION (CHIA RÕ 2 BLOCK)
+   ========================================================================== */
+.guide-grid {
+  grid-template-columns: 0.92fr 1.18fr;
+  align-items: start;
+}
+
+.block-label {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  letter-spacing: 0.08em;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--glass-soft);
+  border: 1px solid var(--glass-border-accent);
+  color: var(--accent-primary);
+  margin-bottom: 10px;
+}
+
+.char-spec-box {
+  padding: 14px 15px;
+  border-radius: var(--radius-md);
+  background: var(--glass-soft);
+  border: 1px solid var(--glass-border);
+  margin-bottom: 16px;
+}
+
+.spec-bullets {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.step-list {
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.step-list li {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: 11px;
+  align-items: start;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.step-list .num {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--glass-soft);
+  border: 1px solid var(--glass-border-accent);
+  color: var(--accent-primary);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  display: grid;
+  place-items: center;
+}
+
+.template-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.template-header .card-title {
+  margin: 0;
+}
+
+.template-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.template-content-wrap {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--glass-border);
+  background: var(--glass-code);
+  overflow: hidden;
+}
+
+.template-pre,
+.template-editor {
+  margin: 0;
+  padding: 15px;
+  font-family: var(--font-mono);
+  font-size: 0.81rem;
+  line-height: 1.62;
+  color: var(--text-primary);
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 520px;
+  overflow-y: auto;
+}
+
+.template-editor {
+  width: 100%;
+  min-height: 460px;
+  border: none;
+  outline: none;
+  background: transparent;
+  resize: vertical;
+}
+
+/* ==========================================================================
+   FOOTER, LIGHTBOX & TOAST
+   ========================================================================== */
+.site-footer {
+  max-width: 1128px;
+  margin: 0 auto 24px;
+  text-align: center;
+  padding: 26px 18px;
+}
+
+.footer-seal {
+  width: 40px;
+  height: 40px;
+  margin: 0 auto 10px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--pal-teal), var(--pal-lime));
+  color: #fff;
+  font-family: var(--font-han);
+  font-size: 1.1rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+.footer-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 600;
+}
+
+.footer-orn {
+  margin: 4px 0 12px;
+  color: var(--accent-primary);
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  background: rgba(8, 16, 15, 0.84);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  backdrop-filter: blur(10px);
+}
+
+.lightbox-close {
+  position: absolute;
+  top: calc(16px + env(safe-area-inset-top));
+  right: 18px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  font-size: 0.88rem;
+}
+
+.lightbox-inner {
+  max-width: min(92vw, 760px);
+  text-align: center;
+}
+
+.lightbox-inner img {
+  max-height: 76vh;
+  margin: 0 auto;
+  border-radius: var(--radius-md);
+}
+
+.lightbox-caption {
+  color: #e6f4f0;
+  font-size: 0.88rem;
+  margin-top: 12px;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  transform: translate(-50%, 16px);
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--text-primary);
+  color: var(--bg-base);
+  font-size: 0.84rem;
+  font-weight: 500;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 999;
+  box-shadow: var(--shadow-float);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ==========================================================================
+   RESPONSIVE: ANDROID, iOS SAFARI, TABLET & LAPTOP/PC
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .nav-links {
+    display: none;
+  }
+
+  .mobile-only {
+    display: inline-flex;
+  }
+
+  .hero-editorial-grid,
+  .guide-grid,
+  .cmd-banner {
+    grid-template-columns: 1fr;
+  }
+
+  .cards-grid-4,
+  .timeline-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .nav-inner {
+    padding: 0 12px;
+  }
+
+  .nav-left .ghost {
+    display: none;
+  }
+
+  .two-col-grid,
+  .cards-grid-2,
+  .cards-grid-4,
+  .timeline-grid,
+  .voice-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .loc-card {
+    grid-template-columns: 1fr;
+  }
+
+  .loc-thumb {
+    aspect-ratio: 16 / 9;
+  }
+
+  .radio-panel {
+    position: fixed;
+    top: calc(var(--nav-h) + env(safe-area-inset-top) + 8px);
+    right: 12px;
+    left: 12px;
+    width: auto;
+  }
+
+  .site-footer {
+    margin-inline: 16px;
+  }
+
+  .template-editor {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 440px) {
+  .hero-info-panel,
+  .prose-card,
+  .info-card,
+  .guide-steps,
+  .template-box,
+  .quote-showcase,
+  .voice-showcase,
+  .cmd-banner {
+    padding: 18px;
+  }
+
+  .stat-grid,
+  .hero-cta-row {
+    grid-template-columns: 1fr;
+  }
+
+  .gate-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .gate-actions button {
+    width: 100%;
+  }
+}
