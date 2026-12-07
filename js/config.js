@@ -10,8 +10,8 @@ window.CHARACTER_CONFIG = {
   // Video nền chạy toàn trang phía sau các khối kính mờ (.mp4 hoặc .webm)
   // Để trống "" nếu bạn muốn dùng nền gradient 5 sắc màu mặc định
   backgroundVideo: {
-    url: "",
-    poster: "", // Link ảnh tĩnh hiển thị trong lúc chờ video tải (tùy chọn)
+    url: "assets/bg.mp4",
+    poster: "assets/bgposter.jpg", // Link ảnh tĩnh hiển thị trong lúc chờ video tải (tùy chọn)
     defaultMuted: true
   },
 
