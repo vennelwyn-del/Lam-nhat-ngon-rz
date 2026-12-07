@@ -31,7 +31,7 @@ window.CHARACTER_CONFIG = {
     wardrobeHome: "assets/wardrobehome.png",   // Ảnh áo len tại căn hộ cùng mèo trắng
     wardrobeDetail: "assets/wardrobedetail.png", // Ảnh chi tiết khuyên tai bạc / hoa trà / chim nhỏ
     locRoom402: "assets/locroom402.png",     // Ảnh Phòng Trị liệu Tâm lý 402
-    locApartment: "assets/locapartment.png",   // Ảnh căn hộ chung cư đường Thụy Kim Nhị
+    locApartment: "assets/locapart.png",   // Ảnh căn hộ chung cư đường Thụy Kim Nhị
     locGarden: "assets/locgarden.png",      // Ảnh ghế đá sân vườn Bệnh viện Thụy Kim
     locOrphanage: "assets/locor.png"    // Ảnh Viện mồ côi Hướng Dương
   },
