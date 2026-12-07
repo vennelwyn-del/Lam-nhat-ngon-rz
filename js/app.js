@@ -227,7 +227,7 @@
   }
 
   // ========================================================================
-  // 5. HỆ THỐNG RADIO ĐỒNG BỘ (NAVBAR DROPDOWN + HERO PLAYER + AMBIENT FALLBACK)
+  // 5. HỆ THỐNG RADIO ĐỒNG BỘ (NAVBAR DROPDOWN + HERO PLAYER + AMBIENT)
   // ========================================================================
   const playlist = Array.isArray(CFG.radioPlaylist) && CFG.radioPlaylist.length
     ? CFG.radioPlaylist
@@ -241,7 +241,7 @@
   let ambientEnabled = true;
   let favoriteTracks = JSON.parse(localStorage.getItem("lnn_fav_tracks") || "{}");
 
-  // Web Audio API Ambient (mưa nhẹ + chuông gió êm khi track chưa gán link MP3)
+  // Web Audio API Ambient (mưa nhẹ + chuông thủy tinh khi track chưa gắn link MP3)
   let audioCtx = null;
   let ambientGain = null;
   let rainSource = null;
@@ -336,8 +336,7 @@
   const heroCurTime = document.getElementById("hero-player-cur");
   const heroDurTime = document.getElementById("hero-player-dur");
   const heroPrevBtn = document.getElementById("hero-player-prev");
-  const heroPlayBtn1 = document.getElementById("hero-player-play");
-  const heroPlayBtn2 = document.getElementById("hero-player-play-2");
+  const heroPlayBtn = document.getElementById("hero-player-play");
   const heroNextBtn = document.getElementById("hero-player-next");
   const heroHeartBtn = document.getElementById("hero-player-heart");
 
@@ -371,8 +370,7 @@
   function updatePlayUI() {
     const symbol = isPlaying ? "⏸" : "▶";
     if (radioPlayBtn) radioPlayBtn.textContent = symbol;
-    if (heroPlayBtn1) heroPlayBtn1.textContent = symbol;
-    if (heroPlayBtn2) heroPlayBtn2.textContent = symbol;
+    if (heroPlayBtn) heroPlayBtn.textContent = symbol;
     if (radioToggleBtn) radioToggleBtn.classList.toggle("is-playing", isPlaying);
 
     if (gateMusicToggle) {
@@ -413,7 +411,7 @@
   }
 
   function playCurrent() {
-    clearVoicePlayback(); // Tránh chồng tiếng với Voice mẫu
+    clearVoicePlayback();
     const track = playlist[currentTrackIdx];
     isPlaying = true;
     if (track && track.url) {
@@ -464,13 +462,7 @@
   if (heroProgress) heroProgress.addEventListener("input", () => syncScrub(heroProgress.value));
 
   if (radioPlayBtn) radioPlayBtn.addEventListener("click", togglePlay);
-  if (heroPlayBtn2) heroPlayBtn2.addEventListener("click", togglePlay);
-  if (heroPlayBtn1) {
-    heroPlayBtn1.addEventListener("click", (e) => {
-      e.stopPropagation(); // Không mở Lightbox khi bấm Play trên ảnh thu nhỏ
-      togglePlay();
-    });
-  }
+  if (heroPlayBtn) heroPlayBtn.addEventListener("click", togglePlay);
 
   if (radioPrevBtn) radioPrevBtn.addEventListener("click", () => loadTrack(currentTrackIdx - 1, true));
   if (heroPrevBtn) heroPrevBtn.addEventListener("click", () => loadTrack(currentTrackIdx - 1, true));
@@ -515,7 +507,7 @@
 
   document.addEventListener("click", (e) => {
     if (radioPanel && !radioPanel.classList.contains("hidden")) {
-      if (!radioPanel.contains(e.target) && !radioToggleBtn.contains(e.target)) {
+      if (!radioPanel.contains(e.target) && radioToggleBtn && !radioToggleBtn.contains(e.target)) {
         radioPanel.classList.add("hidden");
         radioToggleBtn.setAttribute("aria-expanded", "false");
       }
@@ -819,7 +811,7 @@
         btnCopyTemplate.textContent = "✓ Đã sao chép!";
         showToast("Đã sao chép Hồ sơ User (từ Phần I. Thông tin định danh)");
         setTimeout(() => {
-          btnCopyTemplate.textContent = "༺✦ Sao chép mẫu";
+          btnCopyTemplate.textContent = "✦ Sao chép mẫu";
         }, 2200);
       } else {
         showToast("Hãy nhấn 'Điền trực tiếp' rồi chọn tất cả để sao chép.");
